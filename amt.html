@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMT s.r.l. | Lo specialista dei tubi in acciaio e della componentistica su misura dal 1980</title>
+    <meta name="description" content="Fornitura di tubi senza saldatura e saldati trafilati (DOM, SSID), profili speciali e lavorazioni laser per l'industria meccanica. Sede a Cernusco sul Naviglio (MI).">
+    
+    <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152033',
+                            900: '#0F172A',
+                            950: '#090D16',
+                        },
+                        industrial: {
+                            orange: '#EA580C',
+                            orangeHover: '#C2410C',
+                            blue: '#0284C7',
+                            steel: '#334155',
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                        'grid-light': "linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Precision Scrollbar & Technical Utilities */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EA580C;
+        }
+
+        .tech-grid-dark {
+            background-size: 32px 32px;
+        }
+        .tech-grid-light {
+            background-size: 24px 24px;
+        }
+
+        /* Subtle blueprint crosshair markers */
+        .blueprint-card {
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .blueprint-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #EA580C;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-industrial-orange selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white">
+        <!-- Top Technical Status Bar -->
+        <div class="hidden lg:block bg-slate-950 border-b border-slate-800/80 text-[11px] font-mono text-slate-400">
+            <div class="max-w-7xl mx-auto px-6 py-1.5 flex justify-between items-center">
+                <div class="flex items-center space-x-6">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>CERNUSCO SUL NAVIGLIO (MI) — VIA COMO, 4</span>
+                    </span>
+                    <span>ISO / EN 10305 CERTIFIED SUPPLY CHAIN</span>
+                </div>
+                <div class="flex items-center space-x-5">
+                    <a href="tel:+390292105330" class="hover:text-white transition-colors">TEL: +39 02 92105330</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="mailto:amt@amtsrl.it" class="hover:text-industrial-orange transition-colors">AMT@AMTSRL.IT</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Nav Container -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Brand Logo (Precision Tubular Cross-Section) -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative w-10 h-10 flex items-center justify-center bg-slate-800 border border-slate-700 rounded-lg group-hover:border-industrial-orange transition-colors">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer tube wall -->
+                            <circle cx="18" cy="18" r="13" stroke="#F8FAFC" stroke-width="2.5"/>
+                            <!-- Inner tube bore -->
+                            <circle cx="18" cy="18" r="7.5" stroke="#EA580C" stroke-width="2"/>
+                            <!-- Caliper ticks -->
+                            <line x1="18" y1="2" x2="18" y2="5" stroke="#94A3B8" stroke-width="1.2"/>
+                            <line x1="18" y1="31" x2="18" y2="34" stroke="#94A3B8" stroke-width="1.2"/>
+                            <line x1="2" y1="18" x2="5" y2="18" stroke="#94A3B8" stroke-width="1.2"/>
+                            <line x1="31" y1="18" x2="34" y2="18" stroke="#94A3B8" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="font-display font-bold text-2xl tracking-tight text-white">AMT</span>
+                            <span class="font-mono text-xs font-semibold text-industrial-orange uppercase tracking-widest">s.r.l.</span>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 -mt-1">Precision Steel Tubes</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="#azienda" data-i18n="nav_about" class="hover:text-white transition-colors py-2">Chi Siamo</a>
+                    <a href="#gamma" data-i18n="nav_products" class="hover:text-white transition-colors py-2">Gamma Prodotti</a>
+                    <a href="#lavorazioni" data-i18n="nav_services" class="hover:text-white transition-colors py-2">Lavorazioni & Servizi</a>
+                    <a href="#area-tecnica" data-i18n="nav_tech" class="hover:text-industrial-orange text-slate-200 font-semibold transition-colors py-2 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-industrial-orange"></span>
+                        <span>Area Tecnica & Calcolatore</span>
+                    </a>
+                    <a href="#qualita" data-i18n="nav_quality" class="hover:text-white transition-colors py-2">Qualità</a>
+                    <a href="#contatti" data-i18n="nav_contact" class="hover:text-white transition-colors py-2">Contatti</a>
+                </nav>
+
+                <!-- Right Actions: Language Switcher & RFQ Button -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <!-- Language Toggle -->
+                    <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-lg p-0.5 font-mono text-xs">
+                        <button id="lang-it" onclick="setLanguage('it')" class="px-2.5 py-1 rounded-md bg-slate-700 text-white font-semibold transition-all">IT</button>
+                        <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all">EN</button>
+                    </div>
+
+                    <!-- CTA Richiedi Offerta -->
+                    <a href="#rfq-section" data-i18n="nav_cta" class="inline-flex items-center gap-2 bg-industrial-orange hover:bg-industrial-orangeHover text-white font-semibold text-sm px-4 py-2.5 rounded-lg shadow-lg shadow-orange-600/20 transition-all active:scale-95">
+                        <span>Richiedi Offerta</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 xl:hidden">
+                    <button id="mobile-lang-btn" onclick="toggleLanguageMobile()" class="sm:hidden px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg font-mono text-xs text-slate-200">IT/EN</button>
+                    <button id="mobile-menu-btn" aria-label="Menu" class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:text-white focus:outline-none">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#azienda" data-i18n="nav_about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Chi Siamo</a>
+            <a href="#gamma" data-i18n="nav_products" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Gamma Prodotti</a>
+            <a href="#lavorazioni" data-i18n="nav_services" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Lavorazioni & Servizi</a>
+            <a href="#area-tecnica" data-i18n="nav_tech" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-industrial-orange bg-slate-800/60">Area Tecnica & Calcolatore</a>
+            <a href="#qualita" data-i18n="nav_quality" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Qualità & Certificazioni</a>
+            <a href="#contatti" data-i18n="nav_contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Contatti & Dove Siamo</a>
+            <div class="pt-3 border-t border-slate-800">
+                <a href="#rfq-section" data-i18n="nav_cta" class="mobile-link w-full flex justify-center items-center gap-2 bg-industrial-orange text-white font-semibold py-3 rounded-lg">
+                    <span>Richiedi Offerta Tecnica</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-16 md:pt-36 md:pb-24 lg:pt-40 lg:pb-28 bg-slate-900 bg-grid-pattern tech-grid-dark text-white overflow-hidden">
+        <!-- Ambient Technical Glows -->
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[500px] h-[500px] bg-industrial-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-[450px] h-[450px] bg-industrial-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Copy Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-mono text-slate-200 shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-industrial-orange"></span>
+                        <span data-i18n="hero_badge">Dal 1980 • Precisione al centesimo di millimetro</span>
+                    </div>
+
+                    <!-- Impact Headline -->
+                    <h1 data-i18n="hero_title" class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-white">
+                        Lo specialista dei tubi in acciaio e della <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-industrial-orange">componentistica su misura.</span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p data-i18n="hero_subtitle" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
+                        Fornitura di tubi senza saldatura e saldati trafilati (<strong class="text-white font-semibold">DOM, SSID</strong>), profili speciali e lavorazioni laser di precisione per l'industria meccanica, oleodinamica e automotive.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#gamma" data-i18n="hero_cta_primary" class="inline-flex items-center justify-center gap-2.5 bg-industrial-orange hover:bg-industrial-orangeHover text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-orange-600/25 transition-all active:scale-95">
+                            <span>Esplora la Gamma Tubi</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#area-tecnica" data-i18n="hero_cta_secondary" class="inline-flex items-center justify-center gap-2.5 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-slate-500 text-slate-100 font-medium px-6 py-3.5 rounded-xl transition-all">
+                            <svg class="w-4 h-4 text-industrial-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            <span>Calcolatore Pesi & Tolleranze</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Technical Blueprint SVG -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative">
+                        <!-- Blueprint Header -->
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4 font-mono text-[11px] text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <span class="px-1.5 py-0.5 bg-industrial-blue/20 text-sky-400 rounded border border-sky-500/30">CAD SPEC // EN 10305</span>
+                                <span>DOM / SSID</span>
+                            </div>
+                            <span id="hero-spec-readout" class="text-industrial-orange font-semibold">Ø60.00 × 5.00 mm</span>
+                        </div>
+
+                        <!-- Interactive Technical Drawing SVG -->
+                        <div class="relative flex items-center justify-center py-2">
+                            <svg id="hero-tube-svg" class="w-full max-w-[340px] h-auto" viewBox="0 0 360 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Background Technical Grid inside viewport -->
+                                <defs>
+                                    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                                        <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.5" />
+                                    </pattern>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#EA580C" />
+                                    </marker>
+                                    <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38BDF8" />
+                                    </marker>
+                                </defs>
+
+                                <!-- Centerlines -->
+                                <line x1="30" y1="135" x2="310" y2="135" stroke="#475569" stroke-width="1" stroke-dasharray="6 4 1 4"/>
+                                <line x1="160" y1="20" x2="160" y2="250" stroke="#475569" stroke-width="1" stroke-dasharray="6 4 1 4"/>
+
+                                <!-- Tube Cross Section (Hatched Steel Wall) -->
+                                <circle id="svg-outer-ring" cx="160" cy="135" r="78" fill="url(#hatch)" stroke="#F8FAFC" stroke-width="2.5"/>
+                                <!-- Tube Inner Bore -->
+                                <circle id="svg-inner-ring" cx="160" cy="135" r="52" fill="#090D16" stroke="#38BDF8" stroke-width="2"/>
+
+                                <!-- Outer Diameter Dimension Line (OD) -->
+                                <line x1="160" y1="57" x2="275" y2="57" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2"/>
+                                <line x1="160" y1="213" x2="275" y2="213" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2"/>
+                                <line x1="268" y1="61" x2="268" y2="209" stroke="#EA580C" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                                <rect x="234" y="123" width="68" height="22" rx="4" fill="#0F172A" stroke="#EA580C" stroke-width="1"/>
+                                <text id="svg-od-label" x="268" y="138" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="10" font-weight="600">Øe 60.00</text>
+
+                                <!-- Inner Diameter Dimension Line (ID) -->
+                                <line x1="123" y1="98" x2="197" y2="172" stroke="#38BDF8" stroke-width="1.5" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+                                <rect x="52" y="42" width="76" height="22" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+                                <line x1="128" y1="53" x2="145" y2="95" stroke="#38BDF8" stroke-width="1"/>
+                                <text id="svg-id-label" x="90" y="57" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-size="10" font-weight="600">Øi 50.00</text>
+
+                                <!-- Wall Thickness Callout (S) -->
+                                <line x1="82" y1="135" x2="108" y2="135" stroke="#F8FAFC" stroke-width="2.5"/>
+                                <line x1="95" y1="135" x2="72" y2="205" stroke="#94A3B8" stroke-width="1"/>
+                                <rect x="24" y="205" width="84" height="22" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+                                <text id="svg-wall-label" x="66" y="220" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="10">S: 5.00 mm</text>
+
+                                <!-- Tolerance Badge -->
+                                <text x="160" y="258" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="9.5">TOLLERANZA H8 / H9 • RUGOSITÀ Ra ≤ 0.4 µm</text>
+                            </svg>
+                        </div>
+
+                        <!-- Interactive Preset Selector inside Hero Card -->
+                        <div class="mt-2 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-400">Simula sezione:</span>
+                            <div class="flex gap-1.5 font-mono text-[11px]">
+                                <button onclick="updateHeroBlueprint(60, 5, 78, 52)" class="hero-preset-btn px-2.5 py-1 rounded bg-industrial-orange text-white font-medium transition-colors">Ø60×5</button>
+                                <button onclick="updateHeroBlueprint(80, 10, 82, 42)" class="hero-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">Ø80×10</button>
+                                <button onclick="updateHeroBlueprint(45, 2.5, 74, 62)" class="hero-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">Ø45×2.5</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Metrics Bar -->
+            <div class="mt-14 pt-8 border-t border-slate-800/90 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-industrial-orange font-mono font-bold text-sm">01</div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">Dal 1980</div>
+                        <div data-i18n="kpi_1" class="text-xs sm:text-sm text-slate-400 mt-0.5">Oltre 45 anni di esperienza siderurgica</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-industrial-orange font-mono font-bold text-sm">02</div>
+                    <div>
+                        <div class="font-mono font-bold text-2xl sm:text-3xl text-white">± 0,01 <span class="text-base text-industrial-orange">mm</span></div>
+                        <div data-i18n="kpi_2" class="text-xs sm:text-sm text-slate-400 mt-0.5">Tolleranze centesimali garantite</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-industrial-orange font-mono font-bold text-sm">03</div>
+                    <div>
+                        <div class="font-display font-bold text-xl sm:text-2xl text-white">Carbonio, Legati & Inox</div>
+                        <div data-i18n="kpi_3" class="text-xs sm:text-sm text-slate-400 mt-0.5">Acciai certificati EN 10204 3.1</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-industrial-orange font-mono font-bold text-sm">04</div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">100% <span class="text-lg font-normal text-slate-300">Tailor-Made</span></div>
+                        <div data-i18n="kpi_4" class="text-xs sm:text-sm text-slate-400 mt-0.5">Taglio a misura e lavorazioni a disegno</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CHI SIAMO & MISSION ==================== -->
+    <section id="azienda" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Narrative -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-industrial-orange">
+                        <span class="w-6 h-[2px] bg-industrial-orange"></span>
+                        <span data-i18n="about_tag">Profilo Aziendale & Mission</span>
+                    </div>
+                    <h2 data-i18n="about_title" class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                        Partner tecnico di riferimento per l'industria meccanica di precisione.
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Fondata nel <strong class="text-slate-900">1980</strong> e situata nel cuore produttivo lombardo a <strong class="text-slate-900">Cernusco sul Naviglio (MI)</strong>, <strong>AMT s.r.l.</strong> si è affermata come punto di riferimento nella fornitura di tubi in acciaio ad altissima precisione e componentistica tubolare lavorata su specifica del cliente.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Non siamo semplici distributori: operiamo come <strong>consulenti metallurgici</strong> accanto agli uffici tecnici e agli uffici acquisti dei principali costruttori e trasformatori meccanici. Selezioniamo rigorosamente le migliori acciaierie europee (tra cui partnership storiche d'eccellenza come <em>Wiederholt</em>) per garantire costanza qualitativa, rettilineità superiore e lavorabilità ottimale.
+                    </p>
+
+                    <!-- 3 Core Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+                            <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5 text-industrial-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-slate-900 text-sm">Acciaierie Europee</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Approvvigionamento certificato dai primari produttori europei.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+                            <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5 text-industrial-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-slate-900 text-sm">Fornitura Su Misura</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Dal tubo grezzo al particolare tagliato, intestato e tornito.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+                            <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5 text-industrial-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-slate-900 text-sm">Co-Engineering</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Ottimizzazione del sovrametallo per ridurre gli scarti di tornitura.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Industrial Spec Panel -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-industrial-orange/10 rounded-bl-full pointer-events-none"></div>
+                        
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs font-mono text-industrial-orange uppercase tracking-wider">Settori Applicativi</span>
+                                <h3 class="font-display font-bold text-xl mt-0.5">Dove lavorano i nostri tubi</h3>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">B2B SUPPLY</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-850 border border-slate-800 hover:border-slate-700 transition-colors">
+                                <div class="font-mono text-xs text-sky-400 mb-1">01 // OLEODINAMICA</div>
+                                <div class="font-semibold text-white text-sm">Cilindri e Ammortizzatori</div>
+                                <p class="text-xs text-slate-400 mt-1">Tubi levigati H8, rullati e cromati per pistoni e camicie ad alta pressione.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-850 border border-slate-800 hover:border-slate-700 transition-colors">
+                                <div class="font-mono text-xs text-sky-400 mb-1">02 // AUTOMOTIVE & MOBILITY</div>
+                                <div class="font-semibold text-white text-sm">Componenti Strutturali & Assali</div>
+                                <p class="text-xs text-slate-400 mt-1">Tubi DOM/SSID ad alta resistenza per piantoni sterzo, boccole e trasmissioni.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-850 border border-slate-800 hover:border-slate-700 transition-colors">
+                                <div class="font-mono text-xs text-sky-400 mb-1">03 // MACCHINE AUTOMATICHE</div>
+                                <div class="font-semibold text-white text-sm">Rulli, Alberi & Guide</div>
+                                <p class="text-xs text-slate-400 mt-1">Elevata concentricità e rettilineità per packaging, tessile e robotica.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-850 border border-slate-800 hover:border-slate-700 transition-colors">
+                                <div class="font-mono text-xs text-sky-400 mb-1">04 // ENERGIA & IMPIANTISTICA</div>
+                                <div class="font-semibold text-white text-sm">Scambiatori & Alta Pressione</div>
+                                <p class="text-xs text-slate-400 mt-1">Tubi senza saldatura al carbonio, legati e inox resistenti a corrosione e temperatura.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-400">
+                            <span>RIDUZIONE TEMPI CICLO MACCHINA</span>
+                            <span class="text-emerald-400 font-semibold">✓ SOVRAMETALLO OTTIMIZZATO</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GAMMA DI VENDITA (CATALOGO INTERATTIVO) ==================== -->
+    <section id="gamma" class="py-20 lg:py-28 bg-[#F8FAFC] bg-grid-light tech-grid-light border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-industrial-orange mb-2">
+                        <span class="w-6 h-[2px] bg-industrial-orange"></span>
+                        <span>Catalogo Tecnico</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">Gamma di Vendita</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">
+                        Seleziona la categoria di prodotto per consultare le specifiche dimensionali, le normative di riferimento e richiedere una quotazione mirata.
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="catalog-filters">
+                    <button onclick="filterCatalog('all')" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-900 text-white shadow-sm transition-all" data-filter="all">TUTTI (6)</button>
+                    <button onclick="filterCatalog('precisione')" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition-all" data-filter="precisione">DOM & TRAFILATI</button>
+                    <button onclick="filterCatalog('oleodinamica')" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition-all" data-filter="oleodinamica">OLEODINAMICA</button>
+                    <button onclick="filterCatalog('speciali')" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition-all" data-filter="speciali">INOX & PROFILI</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Tubi DOM & DOM SSID -->
+                <div class="product-card blueprint-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-industrial-orange/50" data-category="precisione">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                                <!-- SVG Cross section DOM -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="11" stroke="#F8FAFC" stroke-width="2.5"/>
+                                    <circle cx="16" cy="16" r="6.5" stroke="#EA580C" stroke-width="2"/>
+                                    <line x1="16" y1="3" x2="16" y2="29" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-2.5 py-1 rounded bg-slate-100 text-slate-800 font-mono text-[11px] font-semibold border border-slate-200">EN 10305-2</span>
+                                <div class="text-[11px] font-mono text-industrial-orange mt-1 font-medium">ALTA CONCENTRICITÀ</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Tubi DOM & DOM SSID</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Tubi saldati e trafilati a freddo su mandrino (<em>Drawn Over Mandrel</em>) con cordone di saldatura completamente asportato e ricristallizzato. Eccellente eccentricità ridotta e superfici prive di difetti.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Acciai:</span>
+                                <span class="text-slate-800 font-semibold">E235, E275, E355, 20MnV6</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Finitura:</span>
+                                <span class="text-slate-800">Da lavorazione meccanica fine</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Stati forn.:</span>
+                                <span class="text-slate-800">+C, +LC, +SR, +A, +N</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="quoteProduct('Tubi DOM & DOM SSID (EN 10305-2)')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-industrial-orange text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Quota questo prodotto</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 2: Tubi per Ammortizzatori e Cilindri Oleodinamici -->
+                <div class="product-card blueprint-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-industrial-orange/50" data-category="oleodinamica">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                                <!-- SVG Hydraulic Cylinder -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="11" stroke="#F8FAFC" stroke-width="2.5"/>
+                                    <circle cx="16" cy="16" r="7.5" stroke="#38BDF8" stroke-width="2"/>
+                                    <circle cx="16" cy="16" r="5" stroke="#EA580C" stroke-width="1" stroke-dasharray="2 2"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-2.5 py-1 rounded bg-sky-50 text-sky-800 font-mono text-[11px] font-semibold border border-sky-200">ISO H8 / H9</span>
+                                <div class="text-[11px] font-mono text-sky-600 mt-1 font-medium">LEVIGATI & RULLATI</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Tubi per Cilindri & Ammortizzatori</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Tubi per cilindri oleodinamici e pneumatici con diametro interno levigato o rullato (skived & roller burnished). Rugosità interna controllata per la massima durata delle guarnizioni.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Normative:</span>
+                                <span class="text-slate-800 font-semibold">EN 10305-1 / EN 10305-2</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Rugosità Ra:</span>
+                                <span class="text-slate-800">Ra ≤ 0,20 - 0,40 µm</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Finitura:</span>
+                                <span class="text-slate-800">Pronti al montaggio / Cromabili</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="quoteProduct('Tubi per Cilindri Oleodinamici e Ammortizzatori (H8/H9)')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-industrial-orange text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Quota questo prodotto</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 3: Tubi Senza Saldatura Trafilati a Freddo -->
+                <div class="product-card blueprint-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-industrial-orange/50" data-category="precisione">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                                <!-- SVG Thick Wall Seamless -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="11" stroke="#F8FAFC" stroke-width="3"/>
+                                    <circle cx="16" cy="16" r="4.5" stroke="#EA580C" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-2.5 py-1 rounded bg-slate-100 text-slate-800 font-mono text-[11px] font-semibold border border-slate-200">EN 10305-1 / 10216</span>
+                                <div class="text-[11px] font-mono text-industrial-orange mt-1 font-medium">CARBONIO & LEGATI</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Tubi Senza Saldatura Trafilati</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Tubi senza saldatura trafilati a freddo di precisione in acciai al carbonio e legati da bonifica o cementazione, ideali per lavorazioni meccaniche pesanti, boccole e organi di trasmissione.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Acciai:</span>
+                                <span class="text-slate-800 font-semibold">E235, E355, C45, 42CrMo4, 16MnCr5</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Finitura:</span>
+                                <span class="text-slate-800">Da lavorazione meccanica fine</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Spessori:</span>
+                                <span class="text-slate-800">Anche forti spessori su richiesta</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="quoteProduct('Tubi Senza Saldatura Trafilati a Freddo (EN 10305-1 / EN 10216)')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-industrial-orange text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Quota questo prodotto</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 4: Tubi in Acciaio Inossidabile -->
+                <div class="product-card blueprint-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-industrial-orange/50" data-category="speciali">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                                <!-- SVG Stainless -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="11" stroke="#38BDF8" stroke-width="2.5"/>
+                                    <circle cx="16" cy="16" r="6.5" stroke="#F8FAFC" stroke-width="1.8"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-2.5 py-1 rounded bg-slate-100 text-slate-800 font-mono text-[11px] font-semibold border border-slate-200">EN 10216-5 / 10296-2</span>
+                                <div class="text-[11px] font-mono text-sky-600 mt-1 font-medium">AISI 304L / 316L</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Tubi in Acciaio Inossidabile</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Tubi saldati, riscaldati/trafilati e senza saldatura in acciaio inox austenitico e duplex. Elevate prestazioni anticorrosione per industria alimentare, chimica, farmaceutica e marina.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Leghe:</span>
+                                <span class="text-slate-800 font-semibold">AISI 304/304L, 316/316L, 321</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Finitura:</span>
+                                <span class="text-slate-800">Ricotto lucido (BA), satinato, trafilato</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Norme:</span>
+                                <span class="text-slate-800">EN 10216-5 / ASTM A312 / A269</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="quoteProduct('Tubi in Acciaio Inossidabile (AISI 304L / 316L)')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-industrial-orange text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Quota questo prodotto</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 5: Profili Speciali a Disegno -->
+                <div class="product-card blueprint-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-industrial-orange/50" data-category="speciali">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                                <!-- SVG Special Profile -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                                    <rect x="6" y="7" width="20" height="18" rx="4" stroke="#F8FAFC" stroke-width="2.2"/>
+                                    <circle cx="16" cy="16" r="5" stroke="#EA580C" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-2.5 py-1 rounded bg-slate-100 text-slate-800 font-mono text-[11px] font-semibold border border-slate-200">EN 10305-3 / -5</span>
+                                <div class="text-[11px] font-mono text-industrial-orange mt-1 font-medium">SEZIONI SAGOMATE</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Profili Speciali a Disegno</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Profili tubolari trafilati a freddo con geometrie complesse: sezioni quadre, rettangolari a spigolo vivo, ovali, ellittiche, esagonali o con foro interno sagomato su specifica del cliente.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Geometrie:</span>
+                                <span class="text-slate-800 font-semibold">Quadri, Rettangolari, Ovali, Sagomati</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Finitura:</span>
+                                <span class="text-slate-800">Trafilato a freddo di precisione</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Vantaggio:</span>
+                                <span class="text-slate-800">Elimina fresature e brocciature</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="quoteProduct('Profili Speciali a Disegno (EN 10305-3 / -5)')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-industrial-orange text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Quota questo prodotto</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 6: Componentistica Tubolare Finita -->
+                <div class="product-card blueprint-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-industrial-orange/50" data-category="precisione oleodinamica">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                                <!-- SVG Machined Component -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                                    <path d="M5 10H12V8H20V10H27V22H20V24H12V22H5V10Z" stroke="#F8FAFC" stroke-width="2"/>
+                                    <line x1="12" y1="10" x2="12" y2="22" stroke="#EA580C" stroke-width="1.5"/>
+                                    <line x1="20" y1="10" x2="20" y2="22" stroke="#EA580C" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-2.5 py-1 rounded bg-orange-50 text-industrial-orange font-mono text-[11px] font-semibold border border-orange-200">A DISEGNO CLIENTE</span>
+                                <div class="text-[11px] font-mono text-slate-600 mt-1 font-medium">PRONTO LINEA</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Componentistica Tubolare Finita</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Fornitura di particolari meccanici finiti o semilavorati ricavati da tubo: distanziali, boccole, manicotti, alberi cavi e rulli con lavorazioni CNC e trattamenti termici o superficiali.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Lavorazioni:</span>
+                                <span class="text-slate-800 font-semibold">Laser, Tornitura CNC, Foratura</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Finitura:</span>
+                                <span class="text-slate-800">Da lavorazione meccanica fine</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Lotti:</span>
+                                <span class="text-slate-800">Campionature, medie e grandi serie</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="quoteProduct('Componentistica Tubolare Finita a Disegno')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-industrial-orange text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Quota questo prodotto</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LAVORAZIONI & SERVIZI ==================== -->
+    <section id="lavorazioni" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-industrial-orange mb-2">
+                    <span class="w-6 h-[2px] bg-industrial-orange"></span>
+                    <span>Valore Aggiunto & Servizi</span>
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">Dal tubo grezzo al componente finito.</h2>
+                <p class="text-slate-600 mt-3 text-base leading-relaxed">
+                    Grazie a centri di taglio ad alta produttività e a una rete qualificata di partner per le lavorazioni meccaniche, AMT s.r.l. consegna il materiale già predisposto per l'assemblaggio o per le fasi finali di officina.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1: Taglio Laser Tubo -->
+                <div class="group p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 hover:border-industrial-orange transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-industrial-orange/15 border border-industrial-orange/30 flex items-center justify-center text-industrial-orange">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">01 // LASER 3D</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Taglio Laser Tubo</h3>
+                        <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+                            Taglio laser fibra ad altissima precisione per sezioni tonde, quadre, rettangolari e profili speciali. Esecuzione di asole, fori passanti, incastri e geometrie 3D complesse senza bave.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 font-mono text-[11px] text-sky-400">
+                        RIPETIBILITÀ: ± 0,05 mm
+                    </div>
+                </div>
+
+                <!-- Service 2: Taglio a Misura di Serie -->
+                <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-400 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-industrial-orange">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">02 // CUT-TO-LENGTH</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Taglio a Misura di Serie</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Taglio a disco e a nastro ad alta velocità per grandi e piccoli lotti con controllo automatico della lunghezza, sbavatura meccanica o spazzolatura delle estremità.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 font-mono text-[11px] text-slate-700 font-semibold">
+                        TOLLERANZA LUNGHEZZA: ± 0,10 mm
+                    </div>
+                </div>
+
+                <!-- Service 3: Intestatura & Smussatura -->
+                <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-400 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-industrial-orange">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">03 // END-FINISHING</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Intestatura & Smussatura</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Intestatura ortogonale di precisione e smussatura interna/esterna simultanea per preparazione alla saldatura, al piantaggio o all'inserimento su linee robotizzate.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 font-mono text-[11px] text-slate-700 font-semibold">
+                        SMUSSI 30° / 45° / RAGGIATI
+                    </div>
+                </div>
+
+                <!-- Service 4: Tornitura & Lavorazioni Meccaniche -->
+                <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-400 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-industrial-orange">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">04 // CNC MACHINING</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Tornitura & Lavorazioni CNC</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Tornitura esterna e barenatura interna, filettature, gole seeger, forature radiali e trattamenti termici/superficiali (tempra a induzione, zincatura, brunitura).
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 font-mono text-[11px] text-slate-700 font-semibold">
+                        FORNITURA CONTO PIENO
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AREA TECNICA INTERATTIVA ==================== -->
+    <section id="area-tecnica" class="py-20 lg:py-28 bg-slate-900 bg-grid-pattern tech-grid-dark text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-industrial-orange mb-2">
+                        <span class="w-6 h-[2px] bg-industrial-orange"></span>
+                        <span>Engineering Workbench</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Area Tecnica & Calcolatore Tubi</h2>
+                    <p class="text-slate-300 mt-2 max-w-2xl">
+                        Strumenti interattivi progettati per uffici tecnici e buyer: calcola istantaneamente il peso teorico, verifica le tolleranze EN 10305 e consulta il glossario metallurgico.
+                    </p>
+                </div>
+
+                <!-- Sub-navigation Tabs for Technical Area -->
+                <div class="inline-flex p-1 bg-slate-950 border border-slate-800 rounded-xl font-mono text-xs">
+                    <button onclick="switchTechTab('calculator')" id="tab-btn-calculator" class="tech-tab-btn px-4 py-2.5 rounded-lg bg-industrial-orange text-white font-semibold transition-all">1. CALCOLATORE PESI</button>
+                    <button onclick="switchTechTab('standards')" id="tab-btn-standards" class="tech-tab-btn px-4 py-2.5 rounded-lg text-slate-400 hover:text-white transition-all">2. NORMATIVE & TOLLERANZE</button>
+                    <button onclick="switchTechTab('glossary')" id="tab-btn-glossary" class="tech-tab-btn px-4 py-2.5 rounded-lg text-slate-400 hover:text-white transition-all">3. GLOSSARIO TECNICO</button>
+                </div>
+            </div>
+
+            <!-- TAB 1: REAL-TIME TUBE WEIGHT & SECTION CALCULATOR -->
+            <div id="tech-panel-calculator" class="tech-panel bg-slate-950/90 border border-slate-800 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    
+                    <!-- Controls (Left 7 cols) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-white">Calcolatore Pesi Teorici & Dimensioni</h3>
+                                <p class="text-xs text-slate-400 font-mono mt-0.5">Formula: P = (Øe - S) × S × π × ρ / 1000</p>
+                            </div>
+                            <button onclick="resetCalculator()" class="text-xs font-mono text-slate-400 hover:text-industrial-orange underline">Reset</button>
+                        </div>
+
+                        <!-- Material Selector -->
+                        <div>
+                            <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">1. Seleziona Lega / Materiale</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button type="button" onclick="selectMaterial(7.85, 'Acciaio al Carbonio / Legato', this)" class="mat-btn active p-3 rounded-xl border border-industrial-orange bg-industrial-orange/15 text-left transition-all">
+                                    <div class="text-xs font-semibold text-white">Acciaio Carbonio</div>
+                                    <div class="font-mono text-[11px] text-industrial-orange mt-0.5">ρ = 7,85 kg/dm³</div>
+                                </button>
+                                <button type="button" onclick="selectMaterial(7.95, 'Acciaio Inox AISI 304/316', this)" class="mat-btn p-3 rounded-xl border border-slate-800 bg-slate-900 hover:border-slate-700 text-left transition-all">
+                                    <div class="text-xs font-semibold text-white">Inox AISI 304/316</div>
+                                    <div class="font-mono text-[11px] text-slate-400 mt-0.5">ρ = 7,95 kg/dm³</div>
+                                </button>
+                                <button type="button" onclick="selectMaterial(2.70, 'Alluminio / Leghe Leggere', this)" class="mat-btn p-3 rounded-xl border border-slate-800 bg-slate-900 hover:border-slate-700 text-left transition-all">
+                                    <div class="text-xs font-semibold text-white">Alluminio</div>
+                                    <div class="font-mono text-[11px] text-slate-400 mt-0.5">ρ = 2,70 kg/dm³</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dimensional Inputs -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <!-- Outer Diameter -->
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label for="calc-od" class="text-xs font-mono text-slate-300">Ø Esterno (mm)</label>
+                                    <span class="text-[10px] font-mono text-industrial-orange">OD</span>
+                                </div>
+                                <input type="number" id="calc-od" value="60" min="4" max="500" step="0.1" oninput="calculateTube()" class="w-full bg-slate-950 border border-slate-700 focus:border-industrial-orange rounded-lg px-3 py-2 font-mono text-lg font-bold text-white focus:outline-none">
+                                <input type="range" id="calc-od-range" value="60" min="6" max="250" step="1" oninput="syncSlider('od', this.value)" class="w-full mt-3">
+                            </div>
+
+                            <!-- Wall Thickness -->
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label for="calc-wall" class="text-xs font-mono text-slate-300">Spessore (mm)</label>
+                                    <span class="text-[10px] font-mono text-sky-400">WT</span>
+                                </div>
+                                <input type="number" id="calc-wall" value="5" min="0.5" max="100" step="0.1" oninput="calculateTube()" class="w-full bg-slate-950 border border-slate-700 focus:border-industrial-orange rounded-lg px-3 py-2 font-mono text-lg font-bold text-white focus:outline-none">
+                                <input type="range" id="calc-wall-range" value="5" min="0.5" max="40" step="0.5" oninput="syncSlider('wall', this.value)" class="w-full mt-3">
+                            </div>
+
+                            <!-- Length -->
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label for="calc-len" class="text-xs font-mono text-slate-300">Lunghezza</label>
+                                    <select id="calc-len-unit" onchange="calculateTube()" class="bg-slate-800 text-slate-200 text-[10px] font-mono rounded px-1.5 py-0.5 border border-slate-700 focus:outline-none">
+                                        <option value="m">metri (m)</option>
+                                        <option value="mm">millimetri (mm)</option>
+                                    </select>
+                                </div>
+                                <input type="number" id="calc-len" value="6" min="0.01" max="15000" step="0.1" oninput="calculateTube()" class="w-full bg-slate-950 border border-slate-700 focus:border-industrial-orange rounded-lg px-3 py-2 font-mono text-lg font-bold text-white focus:outline-none">
+                                <div class="mt-3 flex justify-between font-mono text-[10px] text-slate-400">
+                                    <button type="button" onclick="setQuickLength(1, 'm')" class="hover:text-white">1m</button>
+                                    <button type="button" onclick="setQuickLength(3, 'm')" class="hover:text-white">3m</button>
+                                    <button type="button" onclick="setQuickLength(6, 'm')" class="hover:text-white">6m (Barra)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Validation Warning Message -->
+                        <div id="calc-warning" class="hidden p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono">
+                            ⚠ Attenzione: Lo spessore deve essere inferiore alla metà del diametro esterno (2 × S &lt; Øe).
+                        </div>
+
+                        <!-- Output Results Bar -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-[11px] font-mono text-slate-400">Ø Interno (ID)</div>
+                                <div id="res-id" class="font-mono font-bold text-lg sm:text-xl text-sky-400 mt-0.5">50.00 mm</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-[11px] font-mono text-slate-400">Sezione Metallica</div>
+                                <div id="res-area" class="font-mono font-bold text-lg sm:text-xl text-slate-200 mt-0.5">863.9 mm²</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-[11px] font-mono text-slate-400">Peso Lineare</div>
+                                <div id="res-kgm" class="font-mono font-bold text-lg sm:text-xl text-white mt-0.5">6.782 kg/m</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-industrial-orange/15 border border-industrial-orange/40">
+                                <div class="text-[11px] font-mono text-industrial-orange font-semibold">PESO TOTALE</div>
+                                <div id="res-total" class="font-mono font-bold text-lg sm:text-xl text-white mt-0.5">40.69 kg</div>
+                            </div>
+                        </div>
+
+                        <!-- Transfer to Quote CTA -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                            <span class="text-xs text-slate-400">Vuoi verificare la disponibilità a magazzino per questa misura?</span>
+                            <button type="button" onclick="transferCalcToQuote()" class="inline-flex items-center gap-2 bg-industrial-orange hover:bg-industrial-orangeHover text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-all">
+                                <span>Trasferisci misura nel Preventivo</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Technical Cross-Section SVG (Right 5 cols) -->
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center">
+                        <div class="w-full flex justify-between items-center text-[11px] font-mono text-slate-400 mb-2">
+                            <span>SEZIONE DINAMICA IN SCALA</span>
+                            <span id="calc-ratio-label" class="text-sky-400">Rapporto Øe/S: 12.0</span>
+                        </div>
+                        
+                        <svg id="calc-dynamic-svg" class="w-full max-w-[300px] h-auto my-2" viewBox="0 0 300 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="calc-hatch" width="7" height="7" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                                    <line x1="0" y1="0" x2="0" y2="7" stroke="#475569" stroke-width="1.5" />
+                                </pattern>
+                            </defs>
+                            <!-- Axes -->
+                            <line x1="20" y1="140" x2="280" y2="140" stroke="#334155" stroke-width="1" stroke-dasharray="5 3 1 3"/>
+                            <line x1="150" y1="15" x2="150" y2="265" stroke="#334155" stroke-width="1" stroke-dasharray="5 3 1 3"/>
+                            
+                            <!-- Dynamic Outer Circle -->
+                            <circle id="dyn-outer" cx="150" cy="140" r="85" fill="url(#calc-hatch)" stroke="#F8FAFC" stroke-width="2.5"/>
+                            <!-- Dynamic Inner Circle -->
+                            <circle id="dyn-inner" cx="150" cy="140" r="70.8" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+                            
+                            <!-- Dimension Labels -->
+                            <rect x="75" y="128" width="150" height="24" rx="4" fill="#090D16" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
+                            <text id="dyn-center-text" x="150" y="144" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="11" font-weight="600">Ø60 × 5 mm</text>
+                            
+                            <text id="dyn-sub-text" x="150" y="272" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Foro interno Øi = 50.00 mm</text>
+                        </svg>
+
+                        <div class="w-full mt-3 pt-3 border-t border-slate-800 grid grid-cols-2 gap-2 text-[11px] font-mono text-slate-400">
+                            <div>Superficie est.: <span id="res-ext-surf" class="text-slate-200">0.188 m²/m</span></div>
+                            <div class="text-right">Peso 100 pz: <span id="res-100pcs" class="text-industrial-orange font-semibold">4069 kg</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: STANDARDS & TOLERANCES TABLE -->
+            <div id="tech-panel-standards" class="tech-panel hidden bg-slate-950/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="mb-6">
+                    <h3 class="font-display font-bold text-xl text-white">Normative Europee & Tolleranze Dimensionali</h3>
+                    <p class="text-sm text-slate-400 mt-1">Quadro sinottico delle principali norme tecniche applicate alle forniture AMT s.r.l. secondo standard UNI EN.</p>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 border-b border-slate-800 font-mono text-xs text-slate-300 uppercase">
+                                <th class="py-3.5 px-4">Normativa</th>
+                                <th class="py-3.5 px-4">Tipologia di Tubo</th>
+                                <th class="py-3.5 px-4">Tolleranza Ø Esterno</th>
+                                <th class="py-3.5 px-4">Tolleranza Spessore</th>
+                                <th class="py-3.5 px-4">Rettilineità Max</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm font-mono">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-4 text-industrial-orange font-semibold">EN 10305-1</td>
+                                <td class="py-3.5 px-4 font-sans text-slate-200">Senza saldatura trafilati a freddo</td>
+                                <td class="py-3.5 px-4 text-sky-400">± 0,08 mm (fino a Ø30)</td>
+                                <td class="py-3.5 px-4 text-slate-300">± 7,5% (min ± 0,15 mm)</td>
+                                <td class="py-3.5 px-4 text-slate-300">≤ 1,0 mm / m</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-4 text-industrial-orange font-semibold">EN 10305-2</td>
+                                <td class="py-3.5 px-4 font-sans text-slate-200">Saldati trafilati a freddo (DOM / SSID)</td>
+                                <td class="py-3.5 px-4 text-sky-400">± 0,08 mm (fino a Ø30)</td>
+                                <td class="py-3.5 px-4 text-slate-300">± 5% / ± 7,5%</td>
+                                <td class="py-3.5 px-4 text-slate-300">≤ 1,0 mm / m</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-4 text-industrial-orange font-semibold">EN 10305-3</td>
+                                <td class="py-3.5 px-4 font-sans text-slate-200">Saldati calibrati a freddo di precisione</td>
+                                <td class="py-3.5 px-4 text-sky-400">± 0,10 mm - ± 0,25 mm</td>
+                                <td class="py-3.5 px-4 text-slate-300">Secondo norma nastro</td>
+                                <td class="py-3.5 px-4 text-slate-300">≤ 1,5 mm / m</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-4 text-industrial-orange font-semibold">EN 10305-5</td>
+                                <td class="py-3.5 px-4 font-sans text-slate-200">Profili quadri e rettangolari trafilati</td>
+                                <td class="py-3.5 px-4 text-sky-400">± 0,10 mm (lato ≤ 30)</td>
+                                <td class="py-3.5 px-4 text-slate-300">± 8%</td>
+                                <td class="py-3.5 px-4 text-slate-300">≤ 1,5 mm / m</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-4 text-industrial-orange font-semibold">ISO H8 / H9</td>
+                                <td class="py-3.5 px-4 font-sans text-slate-200">Tubi levigati e rullati per cilindri</td>
+                                <td class="py-3.5 px-4 text-sky-400">EN 10305-1 / -2</td>
+                                <td class="py-3.5 px-4 text-emerald-400">Foro H8 (+0 / +0,039 mm)</td>
+                                <td class="py-3.5 px-4 text-slate-300">≤ 0,5 mm / m</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Delivery States Legend -->
+                <div class="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs">
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                        <span class="text-industrial-orange font-bold">+C</span> <span class="text-slate-400">(BK)</span>
+                        <div class="font-sans text-slate-300 text-[11px] mt-1">Trafilato crudo senza trattamento</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                        <span class="text-industrial-orange font-bold">+LC</span> <span class="text-slate-400">(BKW)</span>
+                        <div class="font-sans text-slate-300 text-[11px] mt-1">Leggero passaggio finale</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                        <span class="text-industrial-orange font-bold">+SR</span> <span class="text-slate-400">(BKS)</span>
+                        <div class="font-sans text-slate-300 text-[11px] mt-1">Disteso dopo trafilatura</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                        <span class="text-industrial-orange font-bold">+A</span> <span class="text-slate-400">(GBK)</span>
+                        <div class="font-sans text-slate-300 text-[11px] mt-1">Ricotto in atmosfera controllata</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                        <span class="text-industrial-orange font-bold">+N</span> <span class="text-slate-400">(NBK)</span>
+                        <div class="font-sans text-slate-300 text-[11px] mt-1">Normalizzato in atmosfera</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SEARCHABLE METALLURGICAL GLOSSARY -->
+            <div id="tech-panel-glossary" class="tech-panel hidden bg-slate-950/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">Glossario Tecnico Metallurgico</h3>
+                        <p class="text-sm text-slate-400 mt-1">Definizioni rapide dei processi di produzione, stati di fornitura e controlli non distruttivi.</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <input type="text" id="glossary-search" onkeyup="filterGlossary()" placeholder="Cerca termine (es. DOM, SSID...)" class="w-full bg-slate-900 border border-slate-700 focus:border-industrial-orange rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                </div>
+
+                <div id="glossary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="glossary-item p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-sm font-bold text-industrial-orange">DOM (Drawn Over Mandrel)</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Processo di trafilatura a freddo in cui un tubo saldato viene fatto passare contemporaneamente attraverso una matrice esterna e su un mandrino interno, eliminando il cordone di saldatura e garantendo tolleranze e concentricità superiori.</p>
+                    </div>
+                    <div class="glossary-item p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-sm font-bold text-industrial-orange">SSID (Special Smooth Inside Diameter)</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Tubo DOM ad altissima finitura superficiale interna, pronto all'uso per cilindri oleodinamici e pneumatici senza necessità di ulteriore levigatura (rugosità Ra tipica ≤ 0,4 µm).</p>
+                    </div>
+                    <div class="glossary-item p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-sm font-bold text-industrial-orange">Trafilatura a Freddo</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Deformazione plastica a temperatura ambiente che riduce il diametro e lo spessore del tubo madre, incrementando il carico di rottura, la precisione dimensionale e la qualità superficiale.</p>
+                    </div>
+                    <div class="glossary-item p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-sm font-bold text-industrial-orange">Ricottura & Normalizzazione (+N)</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Trattamento termico in atmosfera controllata (senza ossidazione) che elimina l'incrudimento derivante dalla trafilatura, uniformando la struttura cristallina e rendendo il tubo idoneo a piegatura e ricalcatura.</p>
+                    </div>
+                    <div class="glossary-item p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-sm font-bold text-industrial-orange">Levigatura & Rullatura (Skiving)</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Lavorazione meccanica interna che asporta uno strato sottile di materiale e successivamente rulla la superficie a freddo, conferendo durezza superficiale e tolleranza H8.</p>
+                    </div>
+                    <div class="glossary-item p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-sm font-bold text-industrial-orange">Controllo Correnti Parassite (Eddy Current)</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Controllo non distruttivo (CND) al 100% della lunghezza del tubo per rilevare eventuali discontinuità superficiali o sub-superficiali sulla linea di saldatura e sul corpo.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== QUALITÀ & CERTIFICAZIONI ==================== -->
+    <section id="qualita" class="py-20 lg:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-50 rounded-3xl border border-slate-200 p-8 sm:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-industrial-orange">
+                            <span class="w-6 h-[2px] bg-industrial-orange"></span>
+                            <span>Quality Assurance & Traceability</span>
+                        </div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">Qualità certificata e rintracciabilità totale di ogni lotto.</h2>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            La politica per la qualità di <strong>AMT s.r.l.</strong> si fonda sul controllo rigoroso dell'intera filiera: dalla selezione delle colate d'acciaio all'ispezione dimensionale pre-spedizione nel nostro stabilimento di Cernusco sul Naviglio.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</div>
+                                <div>
+                                    <div class="font-semibold text-slate-900 text-sm">Certificati EN 10204 3.1</div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Analisi chimica di colata e prove meccaniche allegate a ogni fornitura.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</div>
+                                <div>
+                                    <div class="font-semibold text-slate-900 text-sm">Controlli Non Distruttivi (CND)</div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Test a correnti parassite (Eddy Current) e ultrasuoni (UT) sul 100% della produzione.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</div>
+                                <div>
+                                    <div class="font-semibold text-slate-900 text-sm">Rintracciabilità Colata / Lotto</div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Marcatura indelebile e identificazione univoca di ogni fascio e singolo tubo.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</div>
+                                <div>
+                                    <div class="font-semibold text-slate-900 text-sm">Collaudo Dimensionale</div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Verifica rugosità Ra, ovalizzazione, eccentricità e rettilineità a campione.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certification Badge Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 border border-slate-800 shadow-lg space-y-5">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                                <span class="font-mono text-xs text-industrial-orange">STANDARD DI CONFORMITÀ</span>
+                                <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded font-mono text-[11px]">VERIFIED</span>
+                            </div>
+                            <div class="space-y-3 font-mono text-xs">
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-slate-850 border border-slate-800">
+                                    <span class="text-slate-300">Certificato Collaudo</span>
+                                    <span class="text-white font-bold">UNI EN 10204 - 3.1</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-slate-850 border border-slate-800">
+                                    <span class="text-slate-300">Direttiva Attrezzature Pressione</span>
+                                    <span class="text-white font-bold">PED 2014/68/UE</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-slate-850 border border-slate-800">
+                                    <span class="text-slate-300">Conformità Ambientale</span>
+                                    <span class="text-white font-bold">REACH & RoHS Compliant</span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                Su specifica richiesta in fase d'ordine, rilasciamo rapporti di controllo dimensionale PPAP e certificazioni 3.2 con enti terzi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RICHIESTA DI OFFERTA (RFQ) & CONTATTI ==================== -->
+    <section id="rfq-section" class="py-20 lg:py-28 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Column: Interactive RFQ Form (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xl">
+                        <div class="mb-8">
+                            <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-industrial-orange mb-2">
+                                <span class="w-6 h-[2px] bg-industrial-orange"></span>
+                                <span>Ufficio Commerciale & Preventivi</span>
+                            </div>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Richiedi una Quotazione Tecnica</h2>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                Compila i parametri della tua richiesta. Il nostro ufficio tecnico ti risponderà entro 24 ore lavorative con fattibilità e offerta.
+                            </p>
+                        </div>
+
+                        <form id="rfq-form" onsubmit="submitRFQ(event)" class="space-y-5">
+                            <!-- Company & Contact -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ragione Sociale / Azienda *</label>
+                                    <input type="text" id="rfq-company" required placeholder="Es. Meccanica Rossi S.p.A." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 text-sm focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Referente (Nome e Cognome) *</label>
+                                    <input type="text" id="rfq-name" required placeholder="Es. Ing. Marco Bianchi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 text-sm focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Email & Phone -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Aziendale *</label>
+                                    <input type="email" id="rfq-email" required placeholder="acquisti@azienda.it" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 text-sm focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Telefono *</label>
+                                    <input type="tel" id="rfq-phone" required placeholder="+39 02 ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 text-sm focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Product Type & Dimensions -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tipologia Tubo / Materiale *</label>
+                                    <select id="rfq-product" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 text-sm bg-white focus:outline-none">
+                                        <option value="Tubi DOM & DOM SSID (EN 10305-2)">Tubi DOM & DOM SSID (EN 10305-2)</option>
+                                        <option value="Tubi per Cilindri Oleodinamici e Ammortizzatori (H8/H9)">Tubi per Cilindri Oleodinamici / Ammortizzatori</option>
+                                        <option value="Tubi Senza Saldatura Trafilati a Freddo (EN 10305-1 / EN 10216)">Tubi Senza Saldatura Trafilati (EN 10305-1)</option>
+                                        <option value="Tubi in Acciaio Inossidabile (AISI 304L / 316L)">Tubi in Acciaio Inox (AISI 304L / 316L)</option>
+                                        <option value="Profili Speciali a Disegno (EN 10305-3 / -5)">Profili Speciali a Disegno</option>
+                                        <option value="Componentistica Tubolare Finita a Disegno">Componentistica Tubolare Finita / Taglio Laser</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Dimensioni (Ø est × spessore × lungh.) *</label>
+                                    <input type="text" id="rfq-dimensions" required placeholder="Es. Ø60 x 5 mm - L=6000 mm (E355)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 font-mono text-sm focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Quantity & File Upload Mock -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Quantità Stimata (metri / kg / pezzi)</label>
+                                    <input type="text" id="rfq-quantity" placeholder="Es. 500 metri o 1.200 kg" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 text-sm focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Disegno Tecnico (PDF / DWG / STEP)</label>
+                                    <label class="flex items-center justify-between px-4 py-2.5 rounded-xl border border-dashed border-slate-300 hover:border-industrial-orange bg-slate-50 cursor-pointer text-xs text-slate-600 transition-colors">
+                                        <span id="file-label" class="truncate">Allega disegno (opzionale)...</span>
+                                        <span class="font-mono text-industrial-orange font-semibold ml-2">SFOGLIA</span>
+                                        <input type="file" class="hidden" onchange="updateFileLabel(this)">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Notes -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Note Tecniche, Tolleranze o Lavorazioni Richieste</label>
+                                <textarea id="rfq-notes" rows="3" placeholder="Indicare eventuali tolleranze particolari (es. H8), stato di fornitura (+N, +SR), taglio a misura o lavorazioni meccaniche..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-industrial-orange focus:ring-2 focus:ring-orange-500/20 text-sm focus:outline-none"></textarea>
+                            </div>
+
+                            <!-- Privacy Consent -->
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" id="rfq-privacy" required class="mt-1 rounded border-slate-300 text-industrial-orange focus:ring-industrial-orange">
+                                <label for="rfq-privacy" class="text-xs text-slate-500">
+                                    Dichiaro di aver letto l'<button type="button" onclick="openPrivacyModal()" class="text-slate-800 underline hover:text-industrial-orange">Informativa sulla Privacy</button> e acconsento al trattamento dei dati per la gestione della richiesta di preventivo. *
+                                </label>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-industrial-orange hover:bg-industrial-orangeHover text-white font-semibold text-base shadow-lg shadow-orange-600/25 transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+                                <span>Invia Richiesta di Offerta</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Box (Hidden initially) -->
+                        <div id="rfq-success" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold">✓</div>
+                                <div>
+                                    <h4 class="font-display font-bold text-lg text-emerald-950">Richiesta di Offerta Registrata!</h4>
+                                    <p class="text-sm text-emerald-800 mt-1" id="rfq-success-details">
+                                        Grazie per aver contattato AMT s.r.l. Il nostro ufficio commerciale ha preso in carico la tua richiesta.
+                                    </p>
+                                    <button type="button" onclick="resetRFQForm()" class="mt-4 text-xs font-mono font-semibold text-emerald-700 underline hover:text-emerald-950">Invia una nuova richiesta</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sede, Contatti & Indicazioni Stradali (5 cols) -->
+                <div id="contatti" class="lg:col-span-5 space-y-6">
+                    <!-- Main Headquarters Card -->
+                    <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-8 border border-slate-800 shadow-xl">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono text-industrial-orange uppercase tracking-wider mb-3">
+                            <span>Sede & Logistica</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl">AMT s.r.l.</h3>
+                        <p class="text-slate-400 text-sm mt-1">Sede Amministrativa, Ufficio Tecnico e Magazzino</p>
+
+                        <div class="mt-6 space-y-4 text-sm">
+                            <!-- Address -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 text-industrial-orange">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white">Via Como, 4</div>
+                                    <div class="text-slate-300">20063 Cernusco sul Naviglio (MI) — Italia</div>
+                                </div>
+                            </div>
+
+                            <!-- Phone & Fax -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 text-industrial-orange">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div class="font-mono text-xs space-y-1">
+                                    <div><span class="text-slate-400">TEL:</span> <a href="tel:+390292105330" class="text-white hover:text-industrial-orange font-semibold">+39 02 92105330</a></div>
+                                    <div><span class="text-slate-400">FAX:</span> <span class="text-slate-300">+39 02 92104488</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Email & PEC -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 text-industrial-orange">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div class="font-mono text-xs space-y-1">
+                                    <div><span class="text-slate-400">EMAIL:</span> <a href="mailto:amt@amtsrl.it" class="text-white hover:text-industrial-orange font-semibold">amt@amtsrl.it</a></div>
+                                    <div><span class="text-slate-400">PEC:</span> <a href="mailto:amt.srl@pec.it" class="text-slate-300 hover:text-white">amt.srl@pec.it</a></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Directions Box -->
+                        <div class="mt-7 pt-6 border-t border-slate-800">
+                            <div class="text-xs font-mono font-semibold text-sky-400 uppercase mb-3">Come Raggiungerci (Accesso Mezzi Pesanti)</div>
+                            <ul class="space-y-2 text-xs text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="font-mono text-industrial-orange font-bold">A51</span>
+                                    <span><strong>Tangenziale Est:</strong> Uscita <em>Carugate</em> (direzione Cernusco s/N) o uscita <em>Cernusco s/N - Cascina Gobba</em>.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="font-mono text-industrial-orange font-bold">A4</span>
+                                    <span><strong>Autostrada Torino-Trieste:</strong> Uscita <em>Agrate Brianza</em>, proseguire verso Cernusco sul Naviglio (4 km).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="font-mono text-industrial-orange font-bold">SS11</span>
+                                    <span><strong>Padana Superiore:</strong> Direzione Milano/Bergamo, svincolo zona industriale Via Como.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Stylized Technical Map Schematic Card -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs font-semibold text-slate-700">COORDINATE GPS: 45°31'48"N 9°19'55"E</span>
+                            <a href="https://maps.google.com/?q=Via+Como+4+20063+Cernusco+sul+Naviglio+MI" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-semibold text-industrial-orange hover:underline flex items-center gap-1">
+                                <span>Apri Google Maps</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                        <!-- Schematic SVG Map of Cernusco sul Naviglio / A4 / A51 -->
+                        <div class="rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 p-3">
+                            <svg class="w-full h-44" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Grid -->
+                                <path d="M0 45H400M0 90H400M0 135H400M100 0V180M200 0V180M300 0V180" stroke="#1E293B" stroke-width="1"/>
+                                <!-- A4 Highway -->
+                                <path d="M0 30 Q 200 35 400 22" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.6"/>
+                                <rect x="280" y="14" width="66" height="16" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+                                <text x="313" y="25" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-size="8.5">A4 USC. AGRATE</text>
+                                
+                                <!-- A51 Tangenziale Est -->
+                                <path d="M95 0 L 75 180" stroke="#94A3B8" stroke-width="4" stroke-opacity="0.5"/>
+                                <rect x="14" y="68" width="76" height="16" rx="3" fill="#0F172A" stroke="#94A3B8" stroke-width="1"/>
+                                <text x="52" y="79" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="8">A51 CARUGATE</text>
+
+                                <!-- SS11 Padana Superiore -->
+                                <path d="M0 145 L 400 138" stroke="#64748B" stroke-width="3" stroke-dasharray="6 3"/>
+                                <text x="325" y="154" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">SS11 PADANA SUP.</text>
+
+                                <!-- Connecting Road to Via Como -->
+                                <path d="M86 76 L 215 95 L 215 141" stroke="#475569" stroke-width="2.5"/>
+                                <path d="M310 28 L 215 95" stroke="#475569" stroke-width="2.5"/>
+
+                                <!-- AMT Location Pin -->
+                                <circle cx="215" cy="95" r="18" fill="#EA580C" fill-opacity="0.2">
+                                    <animate attributeName="r" values="12;22;12" dur="2.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="215" cy="95" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+                                <rect x="228" y="83" width="118" height="24" rx="4" fill="#0F172A" stroke="#EA580C" stroke-width="1.2"/>
+                                <text x="287" y="98" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="9" font-weight="700">AMT s.r.l. VIA COMO 4</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800/80">
+                
+                <!-- Brand & Corporate Info -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center">
+                            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+                                <circle cx="18" cy="18" r="12" stroke="#F8FAFC" stroke-width="2.5"/>
+                                <circle cx="18" cy="18" r="6.5" stroke="#EA580C" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">AMT <span class="font-mono text-xs text-industrial-orange">s.r.l.</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Lo specialista dei tubi in acciaio di precisione e della componentistica su misura dal 1980. Consulenza metallurgica, taglio laser e lavorazioni meccaniche.
+                    </p>
+                    <div class="font-mono text-xs text-slate-500 space-y-1 pt-2">
+                        <div>Via Como, 4 — 20063 Cernusco sul Naviglio (MI)</div>
+                        <div>P.I. 00790890966 | C.F. 04796220152</div>
+                        <div>REA MI-1042631 | Cap. Soc. € 26.000,00 i.v.</div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Navigazione Rapida</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#azienda" class="hover:text-white transition-colors">Chi Siamo & Mission</a></li>
+                        <li><a href="#gamma" class="hover:text-white transition-colors">Gamma di Vendita</a></li>
+                        <li><a href="#lavorazioni" class="hover:text-white transition-colors">Taglio Laser & Lavorazioni</a></li>
+                        <li><a href="#area-tecnica" class="hover:text-industrial-orange transition-colors">Calcolatore Pesi Tubi</a></li>
+                        <li><a href="#qualita" class="hover:text-white transition-colors">Qualità & Certificazioni 3.1</a></li>
+                    </ul>
+                </div>
+
+                <!-- Products Links -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Linee di Prodotto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="quoteProduct('Tubi DOM & DOM SSID')" class="hover:text-white transition-colors text-left">Tubi Saldati Trafilati DOM & SSID (EN 10305-2)</button></li>
+                        <li><button onclick="quoteProduct('Tubi per Cilindri Oleodinamici')" class="hover:text-white transition-colors text-left">Tubi Levigati H8 per Cilindri Oleodinamici</button></li>
+                        <li><button onclick="quoteProduct('Tubi Senza Saldatura Trafilati')" class="hover:text-white transition-colors text-left">Tubi Senza Saldatura Trafilati (EN 10305-1)</button></li>
+                        <li><button onclick="quoteProduct('Tubi in Acciaio Inox')" class="hover:text-white transition-colors text-left">Tubi in Acciaio Inox AISI 304L / 316L</button></li>
+                        <li><button onclick="quoteProduct('Profili Speciali a Disegno')" class="hover:text-white transition-colors text-left">Profili Speciali e Componentistica Finita</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Legal Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div>© 1980–2026 AMT s.r.l. Tutti i diritti riservati.</div>
+                <div class="flex items-center gap-6">
+                    <button type="button" onclick="openPrivacyModal()" class="hover:text-slate-300 transition-colors">Privacy Policy</button>
+                    <button type="button" onclick="openPrivacyModal()" class="hover:text-slate-300 transition-colors">Cookie Policy</button>
+                    <a href="mailto:amt.srl@pec.it" class="font-mono hover:text-slate-300 transition-colors">PEC: amt.srl@pec.it</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PRIVACY & COOKIE POLICY MODAL ==================== -->
+    <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">Informativa Privacy & Cookie Policy (GDPR)</h3>
+                <button onclick="closePrivacyModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-600 leading-relaxed">
+                <p><strong>Titolare del Trattamento:</strong> AMT s.r.l., con sede legale e operativa in Via Como, 4 - 20063 Cernusco sul Naviglio (MI), P.I. 00790890966, email: amt@amtsrl.it, PEC: amt.srl@pec.it.</p>
+                <p><strong>Finalità e Base Giuridica del Trattamento:</strong> I dati personali conferiti tramite il modulo di Richiesta di Offerta (RFQ) o tramite posta elettronica sono trattati esclusivamente per dare riscontro alle richieste precontrattuali, formulare preventivi tecnici, gestire gli ordini commerciali e adempiere agli obblighi di legge (art. 6, par. 1, lett. b e c del Regolamento UE 2016/679).</p>
+                <p><strong>Cookie Policy:</strong> Il presente sito utilizza esclusivamente cookie tecnici strettamente necessari al funzionamento dell'interfaccia e alla memorizzazione delle preferenze di lingua e di calcolo. Non vengono utilizzati cookie di profilazione commerciale di terze parti.</p>
+                <p><strong>Diritti dell'Interessato:</strong> L'interessato può esercitare in qualsiasi momento i diritti di accesso, rettifica, cancellazione e limitazione scrivendo a <em>amt@amtsrl.it</em>.</p>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closePrivacyModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Chiudi Informativa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. HERO BLUEPRINT INTERACTIVITY ---
+        function updateHeroBlueprint(od, wall, outerR, innerR) {
+            const id = (od - 2 * wall).toFixed(2);
+            document.getElementById('hero-spec-readout').textContent = `Ø${od.toFixed(2)} × ${wall.toFixed(2)} mm`;
+            document.getElementById('svg-od-label').textContent = `Øe ${od.toFixed(2)}`;
+            document.getElementById('svg-id-label').textContent = `Øi ${id}`;
+            document.getElementById('svg-wall-label').textContent = `S: ${wall.toFixed(2)} mm`;
+            
+            document.getElementById('svg-outer-ring').setAttribute('r', outerR);
+            document.getElementById('svg-inner-ring').setAttribute('r', innerR);
+
+            // Highlight active preset button
+            document.querySelectorAll('.hero-preset-btn').forEach(btn => {
+                btn.classList.remove('bg-industrial-orange', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            if (event && event.target) {
+                event.target.classList.remove('bg-slate-800', 'text-slate-300');
+                event.target.classList.add('bg-industrial-orange', 'text-white');
+            }
+        }
+
+        // --- 2. CATALOG FILTERING ---
+        function filterCatalog(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-slate-900', 'text-white');
+                } else {
+                    btn.classList.remove('bg-slate-900', 'text-white');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                }
+            });
+
+            cards.forEach(card => {
+                const cardCats = card.dataset.category || '';
+                if (category === 'all' || cardCats.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- 3. TECHNICAL AREA TABS ---
+        function switchTechTab(tabName) {
+            document.querySelectorAll('.tech-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.tech-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-industrial-orange', 'text-white', 'font-semibold');
+                btn.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`tech-panel-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('bg-industrial-orange', 'text-white', 'font-semibold');
+        }
+
+        // --- 4. REAL-TIME TUBE WEIGHT CALCULATOR ---
+        let currentDensity = 7.85;
+        let currentMaterialName = 'Acciaio al Carbonio / Legato';
+
+        function selectMaterial(density, name, btnEl) {
+            currentDensity = density;
+            currentMaterialName = name;
+
+            document.querySelectorAll('.mat-btn').forEach(btn => {
+                btn.classList.remove('border-industrial-orange', 'bg-industrial-orange/15');
+                btn.classList.add('border-slate-800', 'bg-slate-900');
+                btn.querySelector('div:last-child').classList.remove('text-industrial-orange');
+                btn.querySelector('div:last-child').classList.add('text-slate-400');
+            });
+
+            btnEl.classList.remove('border-slate-800', 'bg-slate-900');
+            btnEl.classList.add('border-industrial-orange', 'bg-industrial-orange/15');
+            btnEl.querySelector('div:last-child').classList.remove('text-slate-400');
+            btnEl.querySelector('div:last-child').classList.add('text-industrial-orange');
+
+            calculateTube();
+        }
+
+        function syncSlider(type, val) {
+            if (type === 'od') {
+                document.getElementById('calc-od').value = val;
+            } else if (type === 'wall') {
+                document.getElementById('calc-wall').value = val;
+            }
+            calculateTube();
+        }
+
+        function setQuickLength(val, unit) {
+            document.getElementById('calc-len').value = val;
+            document.getElementById('calc-len-unit').value = unit;
+            calculateTube();
+        }
+
+        function resetCalculator() {
+            document.getElementById('calc-od').value = 60;
+            document.getElementById('calc-od-range').value = 60;
+            document.getElementById('calc-wall').value = 5;
+            document.getElementById('calc-wall-range').value = 5;
+            document.getElementById('calc-len').value = 6;
+            document.getElementById('calc-len-unit').value = 'm';
+            calculateTube();
+        }
+
+        function calculateTube() {
+            const od = parseFloat(document.getElementById('calc-od').value) || 0;
+            const wall = parseFloat(document.getElementById('calc-wall').value) || 0;
+            const lenRaw = parseFloat(document.getElementById('calc-len').value) || 0;
+            const unit = document.getElementById('calc-len-unit').value;
+
+            // Keep sliders synced
+            if (od >= 6 && od <= 250) document.getElementById('calc-od-range').value = od;
+            if (wall >= 0.5 && wall <= 40) document.getElementById('calc-wall-range').value = wall;
+
+            const warningEl = document.getElementById('calc-warning');
+            if (od <= 0 || wall <= 0 || (2 * wall) >= od) {
+                warningEl.classList.remove('hidden');
+                document.getElementById('res-id').textContent = 'N/D';
+                document.getElementById('res-area').textContent = 'N/D';
+                document.getElementById('res-kgm').textContent = 'N/D';
+                document.getElementById('res-total').textContent = 'N/D';
+                return;
+            } else {
+                warningEl.classList.add('hidden');
+            }
+
+            const id = od - (2 * wall);
+            // Cross-sectional area in mm²: pi * (R^2 - r^2) = pi * (od - wall) * wall
+            const areaMm2 = Math.PI * (od - wall) * wall;
+            // Weight per meter (kg/m): areaMm2 * density (g/cm³) / 1000
+            const kgPerMeter = (areaMm2 * currentDensity) / 1000;
+            // Length in meters
+            const lengthMeters = unit === 'm' ? lenRaw : lenRaw / 1000;
+            const totalWeight = kgPerMeter * lengthMeters;
+            // External surface m²/m
+            const extSurf = (Math.PI * od) / 1000;
+
+            document.getElementById('res-id').textContent = `${id.toFixed(2)} mm`;
+            document.getElementById('res-area').textContent = `${areaMm2.toFixed(1)} mm²`;
+            document.getElementById('res-kgm').textContent = `${kgPerMeter.toFixed(3)} kg/m`;
+            document.getElementById('res-total').textContent = `${totalWeight.toFixed(2)} kg`;
+            document.getElementById('res-ext-surf').textContent = `${extSurf.toFixed(3)} m²/m`;
+            document.getElementById('res-100pcs').textContent = `${(totalWeight * 100).toFixed(1)} kg`;
+
+            // Update Dynamic SVG Cross Section
+            const maxOuterR = 92;
+            const ratio = id / od;
+            const innerR = Math.max(8, maxOuterR * ratio);
+            document.getElementById('dyn-outer').setAttribute('r', maxOuterR);
+            document.getElementById('dyn-inner').setAttribute('r', innerR.toFixed(1));
+            document.getElementById('dyn-center-text').textContent = `Ø${od} × ${wall} mm`;
+            document.getElementById('dyn-sub-text').textContent = `Foro interno Øi = ${id.toFixed(2)} mm`;
+            document.getElementById('calc-ratio-label').textContent = `Rapporto Øe/S: ${(od / wall).toFixed(1)}`;
+        }
+
+        function transferCalcToQuote() {
+            const od = document.getElementById('calc-od').value;
+            const wall = document.getElementById('calc-wall').value;
+            const len = document.getElementById('calc-len').value;
+            const unit = document.getElementById('calc-len-unit').value;
+            const totalKg = document.getElementById('res-total').textContent;
+
+            const dimString = `Ø${od} × ${wall} mm — Lunghezza: ${len} ${unit} (${currentMaterialName})`;
+            document.getElementById('rfq-dimensions').value = dimString;
+            document.getElementById('rfq-notes').value = `Riferimento calcolo peso teorico: ${totalKg} per pezzo/barra.`;
+
+            document.getElementById('rfq-section').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('rfq-company').focus();
+        }
+
+        // --- 5. GLOSSARY SEARCH ---
+        function filterGlossary() {
+            const query = document.getElementById('glossary-search').value.toLowerCase();
+            document.querySelectorAll('.glossary-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+
+        // --- 6. QUOTE PRE-FILL & RFQ FORM HANDLING ---
+        function quoteProduct(productName) {
+            const select = document.getElementById('rfq-product');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value.includes(productName) || productName.includes(select.options[i].value.split(' ')[0])) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('rfq-section').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('rfq-dimensions').focus();
+            }, 600);
+        }
+
+        function updateFileLabel(input) {
+            const label = document.getElementById('file-label');
+            if (input.files && input.files.length > 0) {
+                label.textContent = input.files[0].name;
+                label.classList.add('text-slate-900', 'font-medium');
+            } else {
+                label.textContent = 'Allega disegno (opzionale)...';
+            }
+        }
+
+        function submitRFQ(e) {
+            e.preventDefault();
+            const company = document.getElementById('rfq-company').value;
+            const name = document.getElementById('rfq-name').value;
+            const product = document.getElementById('rfq-product').value;
+            const dimensions = document.getElementById('rfq-dimensions').value;
+
+            document.getElementById('rfq-form').classList.add('hidden');
+            const successBox = document.getElementById('rfq-success');
+            successBox.classList.remove('hidden');
+            document.getElementById('rfq-success-details').innerHTML = `
+                Gentile <strong>${name}</strong> (<em>${company}</em>), la richiesta per <strong>${product}</strong> (${dimensions}) è stata inoltrata al nostro Ufficio Tecnico (<strong>amt@amtsrl.it</strong>). Riceverà riscontro entro 24 ore lavorative.
+            `;
+        }
+
+        function resetRFQForm() {
+            document.getElementById('rfq-form').reset();
+            document.getElementById('file-label').textContent = 'Allega disegno (opzionale)...';
+            document.getElementById('rfq-success').classList.add('hidden');
+            document.getElementById('rfq-form').classList.remove('hidden');
+        }
+
+        // --- 7. MOBILE MENU & MODAL ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        function openPrivacyModal() {
+            const modal = document.getElementById('privacy-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePrivacyModal() {
+            const modal = document.getElementById('privacy-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- 8. BILINGUAL SWITCHER (IT / EN) ---
+        const translations = {
+            it: {
+                nav_about: "Chi Siamo",
+                nav_products: "Gamma Prodotti",
+                nav_services: "Lavorazioni & Servizi",
+                nav_tech: "Area Tecnica & Calcolatore",
+                nav_quality: "Qualità",
+                nav_contact: "Contatti",
+                nav_cta: "Richiedi Offerta",
+                hero_badge: "Dal 1980 • Precisione al centesimo di millimetro",
+                hero_title: 'Lo specialista dei tubi in acciaio e della <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-industrial-orange">componentistica su misura.</span>',
+                hero_subtitle: 'Fornitura di tubi senza saldatura e saldati trafilati (<strong class="text-white font-semibold">DOM, SSID</strong>), profili speciali e lavorazioni laser di precisione per l\'industria meccanica, oleodinamica e automotive.',
+                hero_cta_primary: "Esplora la Gamma Tubi",
+                hero_cta_secondary: "Calcolatore Pesi & Tolleranze",
+                kpi_1: "Oltre 45 anni di esperienza siderurgica",
+                kpi_2: "Tolleranze centesimali garantite",
+                kpi_3: "Acciai certificati EN 10204 3.1",
+                kpi_4: "Taglio a misura e lavorazioni a disegno",
+                about_tag: "Profilo Aziendale & Mission",
+                about_title: "Partner tecnico di riferimento per l'industria meccanica di precisione."
+            },
+            en: {
+                nav_about: "About Us",
+                nav_products: "Product Range",
+                nav_services: "Processing & Services",
+                nav_tech: "Tech Area & Calculator",
+                nav_quality: "Quality",
+                nav_contact: "Contact",
+                nav_cta: "Request Quote",
+                hero_badge: "Since 1980 • Precision to the hundredth of a millimeter",
+                hero_title: 'The specialist in precision steel tubes and <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-industrial-orange">custom components.</span>',
+                hero_subtitle: 'Supply of seamless and cold-drawn welded precision steel tubes (<strong class="text-white font-semibold">DOM, SSID</strong>), special profiles, and laser cutting for mechanical, hydraulic, and automotive industries.',
+                hero_cta_primary: "Explore Tube Range",
+                hero_cta_secondary: "Weight & Tolerance Calculator",
+                kpi_1: "Over 45 years of steel industry expertise",
+                kpi_2: "Guaranteed hundredth-mm tolerances",
+                kpi_3: "EN 10204 3.1 certified steel grades",
+                kpi_4: "Cut-to-length & custom machining",
+                about_tag: "Company Profile & Mission",
+                about_title: "Benchmark technical partner for the precision mechanical industry."
+            }
+        };
+
+        let currentLang = 'it';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const btnIt = document.getElementById('lang-it');
+            const btnEn = document.getElementById('lang-en');
+
+            if (lang === 'it') {
+                btnIt.classList.add('bg-slate-700', 'text-white', 'font-semibold');
+                btnIt.classList.remove('text-slate-400');
+                btnEn.classList.remove('bg-slate-700', 'text-white', 'font-semibold');
+                btnEn.classList.add('text-slate-400');
+            } else {
+                btnEn.classList.add('bg-slate-700', 'text-white', 'font-semibold');
+                btnEn.classList.remove('text-slate-400');
+                btnIt.classList.remove('bg-slate-700', 'text-white', 'font-semibold');
+                btnIt.classList.add('text-slate-400');
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        function toggleLanguageMobile() {
+            setLanguage(currentLang === 'it' ? 'en' : 'it');
+        }
+
+        // Initialize calculator on load
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateTube();
+        });
+    </script>
+</body>
+</html>
