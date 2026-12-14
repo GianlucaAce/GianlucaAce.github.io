@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History </title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #fff;
+      background: #050510;
+      font-family: system-ui, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 5vw;
+      border-bottom: 1px solid #252536;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 36px);
+      letter-spacing: 1px;
+    }
+    .home-link {
+      color: #c6c6d2;
+      text-decoration: none;
+    }
+    .home-link:hover, .home-link:focus-visible { color: #fff; }
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      padding: 28px 5vw;
+    }
+    .archive {
+      --accent: #00e5ff;
+      min-height: 60vh;
+      padding: 24px;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 10%, #0a0a16), #080811 65%);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 15%, transparent);
+    }
+    .archive--dd { --accent: #ff6b8a; }
+    h2 {
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 24px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li a {
+      display: block;
+      padding: 12px 10px;
+      border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+      border-radius: 7px;
+      color: #fff;
+      background: color-mix(in srgb, var(--accent) 9%, #080811);
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 150ms ease, box-shadow 150ms ease;
+    }
+    li a:hover, li a:focus-visible {
+      background: color-mix(in srgb, var(--accent) 22%, #080811);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 35%, transparent);
+      outline: none;
+    }
+    .message {
+      color: #b7b7c5;
+      line-height: 1.5;
+    }
+    .message--error { color: #ff9aab; }
+    @media (max-width: 640px) {
+      header { padding: 18px 5vw; }
+      main { grid-template-columns: 1fr; gap: 16px; padding-top: 18px; }
+      .archive { min-height: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>History</h1>
+    <a class="home-link" href="../index.html">Home ></a>
+  </header>
+  <main>
+    <section class="archive archive--ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">What&#x27;s New in AI?</h2>
+      <ul id="ai-list" aria-live="polite">
+        <li class="message">Caricamento…</li>
+      </ul>
+    </section>
+    <section class="archive archive--dd" aria-labelledby="dd-title">
+      <h2 id="dd-title">Dragons Layer</h2>
+      <ul id="dd-list" aria-live="polite">
+        <li class="message">Caricamento…</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const archiveUrl = 'https://api.github.com/repos/GianlucaAce/GianlucaAce.github.io/contents/history';
+    const lists = {
+      AI: document.querySelector('#ai-list'),
+      DD: document.querySelector('#dd-list')
+    };
+
+    function showMessage(list, text, isError = false) {
+      const item = document.createElement('li');
+      item.className = isError ? 'message message--error' : 'message';
+      item.textContent = text;
+      list.replaceChildren(item);
+    }
+
+    async function loadArchives() {
+      try {
+        const response = await fetch(archiveUrl, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!response.ok) {
+          throw new Error(`Richiesta non riuscita (${response.status}).`);
+        }
+
+        const files = await response.json();
+        if (!Array.isArray(files)) {
+          throw new Error('La risposta del repository non contiene un elenco di file.');
+        }
+
+        for (const list of Object.values(lists)) list.replaceChildren();
+        const archives = files
+          .filter(file => file.type === 'file')
+          .map(file => {
+            const match = file.name.match(/^(\d{4})(\d{2})(\d{2})\s*-\s*(AI|DD)\.html$/i);
+            return match
+              ? { file, date: `${match[3]} ${match[2]} ${match[1]}`, category: match[4].toUpperCase() }
+              : null;
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.file.name.localeCompare(a.file.name));
+
+        for (const { file, date, category } of archives) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = encodeURIComponent(file.name);
+          link.textContent = date;
+          link.setAttribute('aria-label', `${category} ${date}`);
+          item.append(link);
+          lists[category].append(item);
+        }
+
+        for (const [category, list] of Object.entries(lists)) {
+          if (!list.childElementCount) showMessage(list, `Nessun file ${category} trovato.`);
+        }
+      } catch (error) {
+        console.error('Impossibile caricare la cronologia:', error);
+        for (const [category, list] of Object.entries(lists)) {
+          showMessage(list, `Impossibile caricare i file ${category}. Riprova più tardi.`, true);
+        }
+      }
+    }
+
+    loadArchives();
+  </script>
+</body>
+</html>

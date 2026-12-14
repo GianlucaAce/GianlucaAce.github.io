@@ -39,6 +39,20 @@
       user-select: none;
       letter-spacing: 1px;
     }
+    .history-label {
+      color: #fff;
+      font-size: 11.25px;
+      font-weight: 600;
+      padding: 3px 6px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 0.5px solid #fff;
+      border-radius: 3px;
+      text-shadow: 0 0 5px currentColor;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 0.25px;
+    }
   </style>
 </head>
 <body>
@@ -58,8 +72,8 @@
 
     // ——— Scene, Camera, Renderer ———
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050510);
-    scene.fog = new THREE.FogExp2(0x050510, 0.035);
+    scene.background = new THREE.Color(0x000000);
+    scene.fog = new THREE.FogExp2(0x000000, 0.035);
 
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(7, 5, 11);
@@ -110,27 +124,116 @@
       scene.add(pl);
     });
 
+    // ——— Distant stars ———
+    const starCount = 1200;
+    const starPositions = new Float32Array(starCount * 3);
+    const starColors = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const direction = new THREE.Vector3(
+        Math.random() * 2 - 1,
+        Math.random() * 1.4 - 0.1,
+        Math.random() * 2 - 1
+      ).normalize();
+      const distance = 58 + Math.random() * 20;
+      const brightness = 0.8 + Math.random() * 0.2;
+      starPositions[i * 3] = direction.x * distance;
+      starPositions[i * 3 + 1] = direction.y * distance + 4;
+      starPositions[i * 3 + 2] = direction.z * distance;
+      starColors[i * 3] = brightness * 0.8;
+      starColors[i * 3 + 1] = brightness * 0.9;
+      starColors[i * 3 + 2] = brightness;
+    }
+
+    const starGeometry = new THREE.BufferGeometry();
+    starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+    starGeometry.setAttribute('color', new THREE.Float32BufferAttribute(starColors, 3));
+    const stars = new THREE.Points(
+      starGeometry,
+      new THREE.PointsMaterial({
+        size: 0.3,
+        sizeAttenuation: true,
+        vertexColors: true,
+        transparent: true,
+        opacity: 1,
+        depthWrite: false,
+        fog: false
+      })
+    );
+    scene.add(stars);
+
     // ——— Floor ———
+    const roomSize = 16 * 2 / 3;
     const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(24, 24),
+      new THREE.PlaneGeometry(roomSize, roomSize),
       new THREE.MeshStandardMaterial({
-        color: 0x0a0a12,
-        metalness: 0.92,
-        roughness: 0.12
+        color: 0x24649a,
+        metalness: 0.3,
+        roughness: 0.28,
+        transparent: true,
+        opacity: 0.45,
+        depthWrite: false
       })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(24, 48, 0x003344, 0x001122);
+    const grid = new THREE.GridHelper(roomSize, 22, 0x003344, 0x001122);
     grid.position.y = 0.01;
     grid.material.opacity = 0.35;
     grid.material.transparent = true;
     scene.add(grid);
 
+    // ——— History column at the center of the orbit ———
+    const historyAssembly = new THREE.Group();
+    historyAssembly.userData.url = './history/history.html';
+
+    const historyColumn = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.36, 0.42, 2.4, 24),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0x777777,
+        emissiveIntensity: 0.35,
+        metalness: 0.1,
+        roughness: 0.55
+      })
+    );
+    historyColumn.position.y = 1.2;
+    historyColumn.castShadow = true;
+    historyColumn.receiveShadow = true;
+    historyAssembly.add(historyColumn);
+
+    const historyCapMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0x777777,
+      emissiveIntensity: 0.35,
+      metalness: 0.1,
+      roughness: 0.55
+    });
+    const capGeometry = new THREE.BoxGeometry(1.08, 0.18, 1.08);
+    const bottomCap = new THREE.Mesh(capGeometry, historyCapMaterial);
+    bottomCap.position.y = 0.09;
+    bottomCap.castShadow = true;
+    bottomCap.receiveShadow = true;
+    historyAssembly.add(bottomCap);
+
+    const topCap = new THREE.Mesh(capGeometry, historyCapMaterial);
+    topCap.position.y = 2.49;
+    topCap.castShadow = true;
+    topCap.receiveShadow = true;
+    historyAssembly.add(topCap);
+
+    const historyDiv = document.createElement('div');
+    historyDiv.className = 'history-label';
+    historyDiv.textContent = 'History';
+    const historyLabel = new CSS2DObject(historyDiv);
+    historyLabel.position.set(0, -0.85, 0.39);
+    historyColumn.add(historyLabel);
+    scene.add(historyAssembly);
+
     // ——— Interactive orbiting objects ———
     const interactive = [];
+    interactive.push(historyAssembly);
     const orbitRadius = 4.8;
     const orbitHeight = 3.1;
     const orbitSpeed = 0.28;
@@ -231,6 +334,18 @@
       box.castShadow = true;
       group.add(box);
 
+      const boxEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(box.geometry),
+        new THREE.LineBasicMaterial({
+          color: 0x3fb950,
+          transparent: true,
+          opacity: 0.8,
+          depthWrite: false
+        })
+      );
+      boxEdges.renderOrder = 1;
+      group.add(boxEdges);
+
       const accentMat = new THREE.MeshStandardMaterial({
         color: 0x3fb950,
         emissive: 0x238636,
@@ -241,18 +356,6 @@
       const accent = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.18, 1.32), accentMat);
       accent.position.y = 0.55;
       group.add(accent);
-
-      const branch = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.07, 0.07, 0.7, 8),
-        new THREE.MeshStandardMaterial({
-          color: 0x58a6ff,
-          emissive: 0x1f6feb,
-          emissiveIntensity: 1.2
-        })
-      );
-      branch.position.set(0.55, 0.9, 0.55);
-      branch.rotation.z = Math.PI / 5;
-      group.add(branch);
 
       const light = new THREE.PointLight(0x3fb950, 3, 7, 2);
       group.add(light);
