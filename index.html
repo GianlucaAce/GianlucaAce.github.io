@@ -368,16 +368,80 @@
       return group;
     }
 
+    // 4. Educational – faceted amethyst
+    function createEducational() {
+      const group = new THREE.Group();
+      const geometry = new THREE.BufferGeometry();
+      const positions = [];
+      const colors = [];
+      const palette = [0x9b59e8, 0x7136bd, 0xb47cf0, 0x8244ce, 0x6429a8, 0xa66de0];
+      const bottom = new THREE.Vector3(0, -1.15, 0);
+      const top = new THREE.Vector3(0, 1.15, 0);
+      const lowerRing = [];
+      const upperRing = [];
+
+      for (let i = 0; i < 6; i++) {
+        const angle = (i / 6) * Math.PI * 2;
+        lowerRing.push(new THREE.Vector3(Math.cos(angle) * 0.48, -0.65, Math.sin(angle) * 0.48));
+        upperRing.push(new THREE.Vector3(Math.cos(angle) * 0.48, 0.62, Math.sin(angle) * 0.48));
+      }
+
+      function addFace(a, b, c, color) {
+        for (const vertex of [a, b, c]) {
+          positions.push(vertex.x, vertex.y, vertex.z);
+          colors.push(color.r, color.g, color.b);
+        }
+      }
+
+      for (let i = 0; i < 6; i++) {
+        const next = (i + 1) % 6;
+        const color = new THREE.Color(palette[i]);
+        const shade = new THREE.Color(palette[(i + 2) % 6]);
+        addFace(lowerRing[i], upperRing[i], upperRing[next], color);
+        addFace(lowerRing[i], upperRing[next], lowerRing[next], shade);
+        addFace(upperRing[i], top, upperRing[next], color);
+        addFace(lowerRing[next], bottom, lowerRing[i], shade);
+      }
+
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geometry.computeVertexNormals();
+
+      const crystal = new THREE.Mesh(
+        geometry,
+        new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          vertexColors: true,
+          emissive: 0x240044,
+          emissiveIntensity: 0.45,
+          metalness: 0.25,
+          roughness: 0.22,
+          flatShading: true
+        })
+      );
+      crystal.castShadow = true;
+      crystal.receiveShadow = true;
+      group.add(crystal);
+      group.add(new THREE.PointLight(0xa64dff, 3, 7, 2));
+      group.userData = {
+        title: 'Educational',
+        url: './Educational/GenAi%20vs%20LSMT.html',
+        type: 'educational'
+      };
+      return group;
+    }
+
     const items = [
       { factory: createAI,     color: '#00e5ff' },
       { factory: createDND,    color: '#ff6b8a' },
-      { factory: createGitHub, color: '#3fb950' }
+      { factory: createGitHub, color: '#3fb950' },
+      { factory: createEducational, color: '#b47cf0' }
     ];
 
     const orbiters = [];
     items.forEach((item, i) => {
       const obj = item.factory();
-      const angle = (i / 3) * Math.PI * 2;
+      const angle = (i / items.length) * Math.PI * 2;
       obj.position.set(
         Math.cos(angle) * orbitRadius,
         orbitHeight,
