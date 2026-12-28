@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gianluca's Ideas is all you need</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #000; font-family: system-ui, sans-serif; }
+    canvas { display: block; }
+    .label {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 6px;
+      border: 1px solid;
+      text-shadow: 0 0 10px currentColor;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 0.5px;
+    }
+    .main-title {
+      color: #fff;
+      font-size: 55px;
+      font-weight: 600;
+      padding: 8px 20px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 12px;
+      border: 2px solid #00f0ff;
+      text-shadow:
+        0 0 12px #00f0ff,
+        0 0 28px #ff00aa,
+        0 0 48px #00f0ff;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 1px;
+    }
+    .history-label {
+      color: #fff;
+      font-size: 11.25px;
+      font-weight: 600;
+      padding: 3px 6px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 0.5px solid #fff;
+      border-radius: 3px;
+      text-shadow: 0 0 5px currentColor;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 0.25px;
+    }
+  </style>
+</head>
+<body>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+    // ——— Scene, Camera, Renderer ———
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x000000);
+    scene.fog = new THREE.FogExp2(0x000000, 0.035);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(7, 5, 11);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    document.body.appendChild(renderer.domElement);
+
+    // CSS2D for labels
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.setSize(window.innerWidth, window.innerHeight);
+    labelRenderer.domElement.style.position = 'absolute';
+    labelRenderer.domElement.style.top = '0';
+    labelRenderer.domElement.style.pointerEvents = 'none';
+    document.body.appendChild(labelRenderer.domElement);
+
+    // ——— Controls ———
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 3;
+    controls.maxDistance = 28;
+    controls.maxPolarAngle = Math.PI * 0.92;
+    controls.target.set(0, 2.8, 0);
+
+    // ——— Lights ———
+    scene.add(new THREE.AmbientLight(0x1a1a2e, 0.35));
+    scene.add(new THREE.HemisphereLight(0x2244aa, 0x110022, 0.4));
+
+    const lightData = [
+      { color: 0x00f0ff, pos: [-6, 5, -6], intensity: 16, dist: 24 },
+      { color: 0xff00aa, pos: [ 6, 5, -6], intensity: 14, dist: 24 },
+      { color: 0x00f0ff, pos: [-6, 5,  6], intensity: 13, dist: 22 },
+      { color: 0xff00aa, pos: [ 6, 4,  6], intensity: 13, dist: 22 },
+      { color: 0xaa00ff, pos: [ 0, 7.5, 0], intensity: 11, dist: 20 }
+    ];
+    lightData.forEach(l => {
+      const pl = new THREE.PointLight(l.color, l.intensity, l.dist, 2);
+      pl.position.set(...l.pos);
+      pl.castShadow = true;
+      pl.shadow.mapSize.set(1024, 1024);
+      pl.shadow.bias = -0.001;
+      scene.add(pl);
+    });
+
+    // ——— Distant stars ———
+    const starCount = 1200;
+    const starPositions = new Float32Array(starCount * 3);
+    const starColors = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const direction = new THREE.Vector3(
+        Math.random() * 2 - 1,
+        Math.random() * 1.4 - 0.1,
+        Math.random() * 2 - 1
+      ).normalize();
+      const distance = 58 + Math.random() * 20;
+      const brightness = 0.8 + Math.random() * 0.2;
+      starPositions[i * 3] = direction.x * distance;
+      starPositions[i * 3 + 1] = direction.y * distance + 4;
+      starPositions[i * 3 + 2] = direction.z * distance;
+      starColors[i * 3] = brightness * 0.8;
+      starColors[i * 3 + 1] = brightness * 0.9;
+      starColors[i * 3 + 2] = brightness;
+    }
+
+    const starGeometry = new THREE.BufferGeometry();
+    starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+    starGeometry.setAttribute('color', new THREE.Float32BufferAttribute(starColors, 3));
+    const stars = new THREE.Points(
+      starGeometry,
+      new THREE.PointsMaterial({
+        size: 0.3,
+        sizeAttenuation: true,
+        vertexColors: true,
+        transparent: true,
+        opacity: 1,
+        depthWrite: false,
+        fog: false
+      })
+    );
+    scene.add(stars);
+
+    // ——— Floor ———
+    const roomSize = 16 * 2 / 3;
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(roomSize, roomSize),
+      new THREE.MeshStandardMaterial({
+        color: 0x24649a,
+        metalness: 0.3,
+        roughness: 0.28,
+        transparent: true,
+        opacity: 0.45,
+        depthWrite: false
+      })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(roomSize, 22, 0x003344, 0x001122);
+    grid.position.y = 0.01;
+    grid.material.opacity = 0.35;
+    grid.material.transparent = true;
+    scene.add(grid);
+
+    // ——— History column at the center of the orbit ———
+    const historyAssembly = new THREE.Group();
+    historyAssembly.userData.url = './history/history.html';
+
+    const historyColumn = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.36, 0.42, 2.4, 24),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0x777777,
+        emissiveIntensity: 0.35,
+        metalness: 0.1,
+        roughness: 0.55
+      })
+    );
+    historyColumn.position.y = 1.2;
+    historyColumn.castShadow = true;
+    historyColumn.receiveShadow = true;
+    historyAssembly.add(historyColumn);
+
+    const historyCapMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0x777777,
+      emissiveIntensity: 0.35,
+      metalness: 0.1,
+      roughness: 0.55
+    });
+    const capGeometry = new THREE.BoxGeometry(1.08, 0.18, 1.08);
+    const bottomCap = new THREE.Mesh(capGeometry, historyCapMaterial);
+    bottomCap.position.y = 0.09;
+    bottomCap.castShadow = true;
+    bottomCap.receiveShadow = true;
+    historyAssembly.add(bottomCap);
+
+    const topCap = new THREE.Mesh(capGeometry, historyCapMaterial);
+    topCap.position.y = 2.49;
+    topCap.castShadow = true;
+    topCap.receiveShadow = true;
+    historyAssembly.add(topCap);
+
+    const historyDiv = document.createElement('div');
+    historyDiv.className = 'history-label';
+    historyDiv.textContent = 'History';
+    const historyLabel = new CSS2DObject(historyDiv);
+    historyLabel.position.set(0, -0.85, 0.39);
+    historyColumn.add(historyLabel);
+    scene.add(historyAssembly);
+
+    // ——— Interactive orbiting objects ———
+    const interactive = [];
+    interactive.push(historyAssembly);
+    const orbitRadius = 4.8;
+    const orbitHeight = 3.1;
+    const orbitSpeed = 0.28;
+
+    // 1. AI News – neural core
+    function createAI() {
+      const group = new THREE.Group();
+
+      const coreMat = new THREE.MeshPhysicalMaterial({
+        color: 0x00e5ff,
+        emissive: 0x0088aa,
+        emissiveIntensity: 0.9,
+        metalness: 0.3,
+        roughness: 0.15,
+        transmission: 0.35,
+        thickness: 0.6,
+        transparent: true
+      });
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 1), coreMat);
+      core.castShadow = true;
+      group.add(core);
+
+      const nodeMat = new THREE.MeshStandardMaterial({
+        color: 0xff00cc,
+        emissive: 0xff00aa,
+        emissiveIntensity: 1.4,
+        metalness: 0.6,
+        roughness: 0.25
+      });
+      const nodes = [];
+      for (let i = 0; i < 6; i++) {
+        const node = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), nodeMat);
+        const a = (i / 6) * Math.PI * 2;
+        node.position.set(Math.cos(a) * 1.15, Math.sin(a * 1.5) * 0.4, Math.sin(a) * 1.15);
+        group.add(node);
+        nodes.push(node);
+      }
+
+      const light = new THREE.PointLight(0x00e5ff, 4, 8, 2);
+      group.add(light);
+
+      group.userData = {
+        title: 'Ai news',
+        url: 'AI.html',
+        type: 'ai',
+        nodes
+      };
+      return group;
+    }
+
+    // 2. D&D News – d20
+    function createDND() {
+      const group = new THREE.Group();
+
+      const dieMat = new THREE.MeshStandardMaterial({
+        color: 0xc41e3a,
+        emissive: 0x5a0010,
+        emissiveIntensity: 0.45,
+        metalness: 0.55,
+        roughness: 0.3
+      });
+      const die = new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 0), dieMat);
+      die.castShadow = true;
+      group.add(die);
+
+      const edgeMat = new THREE.MeshBasicMaterial({
+        color: 0xffd700,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.55
+      });
+      const edges = new THREE.Mesh(new THREE.IcosahedronGeometry(0.97, 0), edgeMat);
+      group.add(edges);
+
+      const light = new THREE.PointLight(0xff4466, 3.5, 7, 2);
+      group.add(light);
+
+      group.userData = {
+        title: 'D&D News',
+        url: 'DD.html',
+        type: 'dnd'
+      };
+      return group;
+    }
+
+    // 3. GitHub picks – repo cube
+    function createGitHub() {
+      const group = new THREE.Group();
+
+      const boxMat = new THREE.MeshStandardMaterial({
+        color: 0x1b1f23,
+        emissive: 0x0d1117,
+        emissiveIntensity: 0.3,
+        metalness: 0.7,
+        roughness: 0.35
+      });
+      const box = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.1, 1.3), boxMat);
+      box.castShadow = true;
+      group.add(box);
+
+      const boxEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(box.geometry),
+        new THREE.LineBasicMaterial({
+          color: 0x3fb950,
+          transparent: true,
+          opacity: 0.8,
+          depthWrite: false
+        })
+      );
+      boxEdges.renderOrder = 1;
+      group.add(boxEdges);
+
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: 0x3fb950,
+        emissive: 0x238636,
+        emissiveIntensity: 1.6,
+        metalness: 0.4,
+        roughness: 0.3
+      });
+      const accent = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.18, 1.32), accentMat);
+      accent.position.y = 0.55;
+      group.add(accent);
+
+      const light = new THREE.PointLight(0x3fb950, 3, 7, 2);
+      group.add(light);
+
+      group.userData = {
+        title: 'GitHub picks',
+        url: 'GitHubPiks.html',
+        type: 'github'
+      };
+      return group;
+    }
+
+    // 4. Educational – faceted amethyst
+    function createEducational() {
+      const group = new THREE.Group();
+      const geometry = new THREE.BufferGeometry();
+      const positions = [];
+      const colors = [];
+      const palette = [0x9b59e8, 0x7136bd, 0xb47cf0, 0x8244ce, 0x6429a8, 0xa66de0];
+      const bottom = new THREE.Vector3(0, -1.15, 0);
+      const top = new THREE.Vector3(0, 1.15, 0);
+      const lowerRing = [];
+      const upperRing = [];
+
+      for (let i = 0; i < 6; i++) {
+        const angle = (i / 6) * Math.PI * 2;
+        lowerRing.push(new THREE.Vector3(Math.cos(angle) * 0.48, -0.65, Math.sin(angle) * 0.48));
+        upperRing.push(new THREE.Vector3(Math.cos(angle) * 0.48, 0.62, Math.sin(angle) * 0.48));
+      }
+
+      function addFace(a, b, c, color) {
+        for (const vertex of [a, b, c]) {
+          positions.push(vertex.x, vertex.y, vertex.z);
+          colors.push(color.r, color.g, color.b);
+        }
+      }
+
+      for (let i = 0; i < 6; i++) {
+        const next = (i + 1) % 6;
+        const color = new THREE.Color(palette[i]);
+        const shade = new THREE.Color(palette[(i + 2) % 6]);
+        addFace(lowerRing[i], upperRing[i], upperRing[next], color);
+        addFace(lowerRing[i], upperRing[next], lowerRing[next], shade);
+        addFace(upperRing[i], top, upperRing[next], color);
+        addFace(lowerRing[next], bottom, lowerRing[i], shade);
+      }
+
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geometry.computeVertexNormals();
+
+      const crystal = new THREE.Mesh(
+        geometry,
+        new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          vertexColors: true,
+          emissive: 0x240044,
+          emissiveIntensity: 0.45,
+          metalness: 0.25,
+          roughness: 0.22,
+          flatShading: true
+        })
+      );
+      crystal.castShadow = true;
+      crystal.receiveShadow = true;
+      group.add(crystal);
+      group.add(new THREE.PointLight(0xa64dff, 3, 7, 2));
+      group.userData = {
+        title: 'Educational',
+        url: './Educational/GenAi%20vs%20LSMT.html',
+        type: 'educational'
+      };
+      return group;
+    }
+
+    const items = [
+      { factory: createAI,     color: '#00e5ff' },
+      { factory: createDND,    color: '#ff6b8a' },
+      { factory: createGitHub, color: '#3fb950' },
+      { factory: createEducational, color: '#b47cf0' }
+    ];
+
+    const orbiters = [];
+    items.forEach((item, i) => {
+      const obj = item.factory();
+      const angle = (i / items.length) * Math.PI * 2;
+      obj.position.set(
+        Math.cos(angle) * orbitRadius,
+        orbitHeight,
+        Math.sin(angle) * orbitRadius
+      );
+      obj.userData.baseAngle = angle;
+      scene.add(obj);
+      interactive.push(obj);
+      orbiters.push(obj);
+
+      const div = document.createElement('div');
+      div.className = 'label';
+      div.textContent = obj.userData.title;
+      div.style.borderColor = item.color;
+      div.style.color = item.color;
+      const label = new CSS2DObject(div);
+      label.position.set(0, 1.45, 0);
+      obj.add(label);
+    });
+
+    // ——— Floating main title (fixed, does not orbit/rotate) ———
+    const titleDiv = document.createElement('div');
+    titleDiv.className = 'main-title';
+    titleDiv.textContent = 'Ideas is all you need';
+    const titleLabel = new CSS2DObject(titleDiv);
+    titleLabel.position.set(0, 7.9, 0);
+    scene.add(titleLabel);
+
+    // ——— Raycasting for clicks ———
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDown = false;
+    let downPos = { x: 0, y: 0 };
+
+    function onPointerDown(e) {
+      pointerDown = true;
+      downPos.x = e.clientX;
+      downPos.y = e.clientY;
+    }
+
+    function onPointerUp(e) {
+      if (!pointerDown) return;
+      pointerDown = false;
+
+      const dx = e.clientX - downPos.x;
+      const dy = e.clientY - downPos.y;
+      if (Math.hypot(dx, dy) > 6) return;
+
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactive, true);
+
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData.url) obj = obj.parent;
+        if (obj && obj.userData.url) {
+          window.open(obj.userData.url, '_blank', 'noopener,noreferrer');
+        }
+      }
+    }
+
+    renderer.domElement.addEventListener('pointerdown', onPointerDown);
+    renderer.domElement.addEventListener('pointerup', onPointerUp);
+
+    // ——— Keyboard movement ———
+    const keys = {};
+    const moveSpeed = 0.12;
+    window.addEventListener('keydown', e => {
+      keys[e.code] = true;
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','PageUp','PageDown'].includes(e.code)) {
+        e.preventDefault();
+      }
+    });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+    function handleKeyboard() {
+      const dir = new THREE.Vector3();
+      const front = new THREE.Vector3();
+      const side = new THREE.Vector3();
+      camera.getWorldDirection(front);
+      front.y = 0;
+      front.normalize();
+      side.crossVectors(front, new THREE.Vector3(0, 1, 0)).normalize();
+
+      if (keys['KeyW'] || keys['ArrowUp'])    dir.add(front);
+      if (keys['KeyS'] || keys['ArrowDown'])  dir.sub(front);
+      if (keys['KeyA'] || keys['ArrowLeft'])  dir.sub(side);
+      if (keys['KeyD'] || keys['ArrowRight']) dir.add(side);
+      if (keys['KeyQ'] || keys['PageDown'])   dir.y -= 1;
+      if (keys['KeyE'] || keys['PageUp'])     dir.y += 1;
+
+      if (dir.lengthSq() > 0) {
+        dir.normalize().multiplyScalar(moveSpeed);
+        camera.position.add(dir);
+        controls.target.add(dir);
+      }
+    }
+
+    // ——— Resize ———
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      labelRenderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ——— Animation ———
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      orbiters.forEach((obj, i) => {
+        const angle = obj.userData.baseAngle + t * orbitSpeed;
+        obj.position.x = Math.cos(angle) * orbitRadius;
+        obj.position.z = Math.sin(angle) * orbitRadius;
+        obj.position.y = orbitHeight + Math.sin(t * 1.1 + i) * 0.18;
+
+        obj.rotation.y += 0.006;
+
+        if (obj.userData.type === 'ai' && obj.userData.nodes) {
+          obj.userData.nodes.forEach((node, n) => {
+            const a = (n / 6) * Math.PI * 2 + t * 0.7;
+            node.position.x = Math.cos(a) * 1.15;
+            node.position.z = Math.sin(a) * 1.15;
+            node.position.y = Math.sin(a * 1.5 + t) * 0.35;
+          });
+        }
+      });
+
+      handleKeyboard();
+      controls.update();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
