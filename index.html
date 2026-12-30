@@ -244,19 +244,46 @@
     .feed-status.error { color: #b42318; }
     .resource-status { margin: 0; color: var(--ink-faint); font-size: .9rem; }
     .resource-status.error { color: #b42318; }
-    .resource-list { display: grid; gap: .65rem; list-style: none; }
-    .resource-list a {
-      display: block;
-      padding: .85rem 1rem;
+    .resource-tree,
+    .resource-tree ul {
+      list-style: none;
+    }
+    .resource-tree {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--bg);
+    }
+    .resource-tree ul {
+      margin: .35rem 0 0 1.15rem;
+      padding-left: 1rem;
+      border-left: 1px solid var(--border);
+    }
+    .resource-tree li { margin: .2rem 0; }
+    .resource-tree details > summary {
+      cursor: pointer;
+      padding: .65rem .75rem;
+      border-radius: 8px;
+      color: var(--ink);
+      font-weight: 700;
+      list-style-position: inside;
+    }
+    .resource-tree details > summary:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .resource-tree details > ul { margin-bottom: .55rem; }
+    .resource-tree a {
+      display: block;
+      padding: .55rem .75rem;
+      border-radius: 8px;
       color: var(--accent);
       font-weight: 600;
       text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
     }
-    .resource-list a:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .resource-tree a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-2);
+    }
     footer {
       padding: 2rem 1.5rem 3rem;
       border-top: 1px solid var(--border);
@@ -344,7 +371,7 @@
         <h2>Educational</h2>
         <p>Explore the resources available in the Educational directory.</p>
         <p class="resource-status" id="resource-status" role="status" aria-live="polite">Loading resources...</p>
-        <ul class="resource-list" id="resource-list"></ul>
+        <div id="resource-tree" aria-label="Educational directory tree"></div>
       </section>
     </main>
   </div>
@@ -357,7 +384,7 @@
 
   <script>
     const resourceStatus = document.getElementById('resource-status');
-    const resourceList = document.getElementById('resource-list');
+    const resourceTree = document.getElementById('resource-tree');
 
     async function loadFeed(url, container) {
       const response = await fetch(url);
@@ -417,40 +444,93 @@
     }
 
     async function loadEducationalResources() {
-      const response = await fetch(
-        'https://api.github.com/repos/GianlucaAce/GianlucaAce.github.io/contents/Educational?ref=main',
-        { headers: { Accept: 'application/vnd.github+json' } }
-      );
+      async function readDirectory(relativePath) {
+        const response = await fetch(`./Educational/${relativePath}`, {
+          headers: { 'Accept': 'text/html' }
+        });
+        if (!response.ok) {
+          throw new Error(`Unable to read Educational/${relativePath} (status ${response.status}).`);
+        }
 
-      if (!response.ok) {
-        throw new Error(`GitHub API returned status ${response.status}.`);
+        const listing = await response.text();
+        const documentFragment = new DOMParser().parseFromString(listing, 'text/html');
+        const entries = [];
+
+        for (const anchor of documentFragment.querySelectorAll('a[href]')) {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '../' || href.startsWith('?') || href.startsWith('/')) {
+            continue;
+          }
+
+          const name = decodeURIComponent(href.replace(/\/$/, '').split('/').pop());
+          if (!name || name.startsWith('.') || name === 'manifest.json') {
+            continue;
+          }
+
+          const isDirectory = href.endsWith('/');
+          entries.push({
+            name,
+            type: isDirectory ? 'dir' : 'file',
+            relativePath: `${relativePath}${name}${isDirectory ? '/' : ''}`
+          });
+        }
+
+        return entries.sort((a, b) => {
+          if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
+          return a.name.localeCompare(b.name, 'en');
+        });
       }
 
-      const entries = await response.json();
-      if (!Array.isArray(entries)) {
-        throw new Error('GitHub returned an invalid file list.');
+      async function buildDirectory(relativePath, name) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = name;
+        details.append(summary);
+
+        const list = document.createElement('ul');
+        for (const entry of await readDirectory(relativePath)) {
+          const item = document.createElement('li');
+          if (entry.type === 'dir') {
+            item.append(await buildDirectory(entry.relativePath, entry.name));
+          } else {
+            const link = document.createElement('a');
+            link.href = `./Educational/${entry.relativePath.split('/').map(encodeURIComponent).join('/')}`;
+            link.textContent = entry.name;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            item.append(link);
+          }
+          list.append(item);
+        }
+        details.append(list);
+        return details;
       }
 
-      const resources = entries
-        .filter(entry => entry.type === 'file' && typeof entry.name === 'string')
-        .sort((a, b) => a.name.localeCompare(b.name, 'en'));
-
-      if (resources.length === 0) {
+      const rootEntries = await readDirectory('');
+      if (rootEntries.length === 0) {
         resourceStatus.textContent = 'No resources are available.';
         return;
       }
 
-      for (const resource of resources) {
+      const tree = document.createElement('ul');
+      tree.className = 'resource-tree';
+
+      for (const entry of rootEntries) {
         const item = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = `./Educational/${encodeURIComponent(resource.name)}`;
-        link.textContent = resource.name;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        item.append(link);
-        resourceList.append(item);
+        if (entry.type === 'dir') {
+          item.append(await buildDirectory(entry.relativePath, entry.name));
+        } else {
+          const link = document.createElement('a');
+          link.href = `./Educational/${entry.relativePath.split('/').map(encodeURIComponent).join('/')}`;
+          link.textContent = entry.name;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          item.append(link);
+        }
+        tree.append(item);
       }
 
+      resourceTree.append(tree);
       resourceStatus.remove();
     }
 
